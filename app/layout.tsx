@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import SmoothScroll from "@/components/layout/SmoothScroll";
+import Loader from "@/components/layout/Loader";
 import "./globals.css";
+import Navbar from "@/components/layout/Navbar";
 
-const SITE_URL = "https://bizenix.com";
+const SITE_URL = "https://bizenix.in";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -29,7 +31,9 @@ export const metadata: Metadata = {
     description:
       "We design, build and grow digital experiences through websites, branding, marketing and AI.",
     siteName: "BIZENIX",
-    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "BIZENIX" }],
+    images: [
+      { url: "/og-image.jpg", width: 1200, height: 630, alt: "BIZENIX" },
+    ],
   },
   twitter: {
     card: "summary_large_image",
@@ -50,6 +54,10 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth">
       <body className="font-body bg-ink text-paper antialiased">
+        <Loader />
+
+        <Navbar />
+
         <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>

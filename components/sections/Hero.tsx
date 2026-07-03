@@ -9,10 +9,10 @@ import AnimatedCounter from "@/components/ui/AnimatedCounter";
 const HEADLINE_WORDS = ["Building", "Digital", "Businesses."];
 
 const STATS = [
-  { value: 40, suffix: "+", label: "Projects Completed" },
-  { value: 3, suffix: "+", label: "Years of Experience" },
-  { value: 25, suffix: "+", label: "Clients Served" },
-  { value: 5, suffix: "+", label: "Years Learning" },
+  { value: 5, suffix: "+", label: "Projects Completed" },
+  { value: 2, suffix: "+", label: "Years of Experience" },
+  { value: 5, suffix: "+", label: "Clients Served" },
+  { value: 2, suffix: "+", label: "Years Learning" },
 ];
 
 const container = {
@@ -59,7 +59,10 @@ export default function Hero() {
           className="font-display text-[13vw] font-semibold leading-[0.95] tracking-tightest2 sm:text-[9vw] lg:text-[6.2vw]"
         >
           {HEADLINE_WORDS.map((word) => (
-            <span key={word} className="inline-block overflow-hidden pb-2 pr-[0.22em] align-top">
+            <span
+              key={word}
+              className="inline-block overflow-hidden pb-2 pr-[0.22em] align-top"
+            >
               <motion.span
                 variants={wordReveal}
                 className={
@@ -112,7 +115,7 @@ export default function Hero() {
           {STATS.map((stat) => (
             <div key={stat.label} className="flex flex-col items-center">
               <AnimatedCounter
-                to={stat.value}
+                end={stat.value}
                 suffix={stat.suffix}
                 className="font-display text-3xl font-semibold text-paper sm:text-4xl"
               />
@@ -134,7 +137,9 @@ export default function Hero() {
         }}
         className="absolute bottom-8 z-10 flex flex-col items-center gap-1 text-mute2"
       >
-        <span className="font-mono text-[10px] uppercase tracking-widest">Scroll</span>
+        <span className="font-mono text-[10px] uppercase tracking-widest">
+          Scroll
+        </span>
         <ChevronDown className="h-4 w-4" />
       </motion.div>
     </section>

@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { useInView, useMotionValue, useSpring } from "framer-motion";
 
 interface AnimatedCounterProps {
-  to: number;
+  end: number;
   suffix?: string;
   prefix?: string;
   duration?: number;
@@ -16,7 +16,7 @@ interface AnimatedCounterProps {
  * spring so the count settles rather than ticking linearly.
  */
 export default function AnimatedCounter({
-  to,
+  end,
   suffix = "",
   prefix = "",
   duration = 2,
@@ -31,8 +31,8 @@ export default function AnimatedCounter({
   });
 
   useEffect(() => {
-    if (isInView) motionValue.set(to);
-  }, [isInView, motionValue, to]);
+    if (isInView) motionValue.set(end);
+  }, [isInView, motionValue, end]);
 
   useEffect(() => {
     return springValue.on("change", (latest) => {
