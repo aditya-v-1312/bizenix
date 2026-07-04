@@ -3,6 +3,7 @@ import SmoothScroll from "@/components/layout/SmoothScroll";
 import Loader from "@/components/layout/Loader";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
 
 const SITE_URL = "https://bizenix.in";
 
@@ -58,7 +59,10 @@ export default function RootLayout({
 
         <Navbar />
 
-        <SmoothScroll>{children}</SmoothScroll>
+        <SmoothScroll>
+          {children}
+          <Footer />
+        </SmoothScroll>
       </body>
     </html>
   );
