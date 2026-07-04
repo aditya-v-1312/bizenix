@@ -122,7 +122,7 @@ export default function FounderPage() {
               <div className="absolute inset-0 bg-purple-500/20 blur-3xl rounded-[40px]" />
 
               <Image
-                src="/profile.jpeg"
+                src="/profile.JPEG"
                 alt="Aditya Chandiramani"
                 fill
                 className="rounded-[40px] object-cover object-top relative z-10 border border-white/10"
