@@ -25,6 +25,8 @@ export const metadata: Metadata = {
     "UI/UX design",
   ],
   authors: [{ name: "BIZENIX" }],
+  creator: "Aditya Chandiramani",
+  publisher: "BIZENIX",
   openGraph: {
     type: "website",
     url: SITE_URL,
@@ -43,9 +45,22 @@ export const metadata: Metadata = {
       "We design, build and grow digital experiences through websites, branding, marketing and AI.",
     images: ["/og-image.jpg"],
   },
+  alternates: {
+    canonical: "/",
+  },
+  icons: {
+    icon: "/favicon.ico",
+  },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
 };
 
