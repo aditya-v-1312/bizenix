@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import SmoothScroll from "@/components/layout/SmoothScroll";
 import Loader from "@/components/layout/Loader";
 import "./globals.css";
@@ -78,6 +79,8 @@ export default function RootLayout({
           {children}
           <Footer />
         </SmoothScroll>
+
+        <Analytics />
       </body>
     </html>
   );
