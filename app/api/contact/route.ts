@@ -60,6 +60,10 @@ export async function POST(req: Request) {
     }
 
     const resend = new Resend(apiKey);
+    const recipientEmail =
+      process.env.CONTACT_RECIPIENT_EMAIL?.trim() || SITE.email;
+    const fromEmail =
+      process.env.RESEND_FROM_EMAIL?.trim() || "BIZENIX <aditya@bizenix.in>";
 
     const safeName = escapeHtml(name);
     const safeEmail = escapeHtml(email);
@@ -69,8 +73,8 @@ export async function POST(req: Request) {
 
     // Internal notification to BIZENIX
     const adminResult = await resend.emails.send({
-      from: `BIZENIX <${SITE.email}>`,
-      to: [SITE.email],
+      from: fromEmail,
+      to: [recipientEmail],
       replyTo: email,
       subject: `New Inquiry: ${name} (${service || "General"})`,
       html: `
@@ -109,9 +113,9 @@ export async function POST(req: Request) {
 
     // Acknowledgement email to the sender (non-fatal if it fails after internal send succeeded)
     const ackResult = await resend.emails.send({
-      from: `BIZENIX <${SITE.email}>`,
+      from: fromEmail,
       to: [email],
-      replyTo: SITE.email,
+      replyTo: recipientEmail,
       subject: "We received your enquiry | BIZENIX",
       html: `
       <div style="max-width:640px;margin:auto;background:#09090B;color:#FAFAFA;font-family:Arial,sans-serif;border-radius:16px;overflow:hidden;border:1px solid #27272A;">

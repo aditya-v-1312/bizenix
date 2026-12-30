@@ -1,16 +1,28 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowUpRight, ArrowRight } from "lucide-react";
-import { SELECTED_WORK, SITE } from "@/lib/site";
-import ProjectVisual from "@/components/ui/ProjectVisual";
+import Image from "next/image";
+import { ArrowUpRight, Github } from "lucide-react";
+import { SELECTED_WORK, type WorkItem } from "@/lib/site";
 import CTA from "@/components/sections/CTA";
 
 export const metadata: Metadata = {
   title: "Selected Work",
   description:
-    "Explore BIZENIX's platforms, software prototypes, analytics dashboards, and research studies—presented honestly without fabricated claims.",
+    "Explore BIZENIX's curated collection of real client websites, personal portfolios, and internal platform builds—complete with live deployment links and repositories.",
   alternates: { canonical: "/portfolio" },
 };
+
+function badgeStyle(relationship: WorkItem["relationship"]): string {
+  switch (relationship) {
+    case "Client Project":
+      return "border-emerald-500/30 bg-emerald-500/10 text-emerald-300";
+    case "Internal Platform":
+      return "border-violet/35 bg-violet/10 text-violet-bright";
+    case "Personal Project":
+      return "border-sky-500/30 bg-sky-500/10 text-sky-300";
+    default:
+      return "border-white/15 bg-white/[0.04] text-zinc-300";
+  }
+}
 
 export default function PortfolioPage() {
   return (
@@ -22,120 +34,137 @@ export default function PortfolioPage() {
             Selected Work
           </p>
           <h1 className="mt-4 max-w-3xl font-display text-4xl font-semibold leading-[1.08] tracking-tightest2 sm:text-6xl">
-            Platforms, prototypes, and applied analysis.
+            Curated websites, portfolios, and real deployments.
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-mute sm:text-lg">
-            Every entry below is clearly labeled by what it actually is—an
-            internal platform, working prototype, analytics build, or research
-            study. We only identify work as client work when permission to
-            showcase it exists.
+            Every project below is paired with its live website and source
+            repository, and clearly distinguishes client projects, personal
+            portfolio builds, and BIZENIX&rsquo;s own platform. No invented
+            metrics or fabricated testimonials.
           </p>
-          <div className="mt-8">
-            <a
-              href={SITE.founder.portfolio}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.02] px-6 py-3 text-sm font-medium text-paper transition hover:border-white/30 hover:bg-white/[0.06]"
-            >
-              Visit Founder Portfolio
-              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </a>
+
+          <div className="mt-8 flex flex-wrap gap-3 text-xs font-mono uppercase tracking-[0.12em]">
+            <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-emerald-300">
+              2 Client Projects
+            </span>
+            <span className="rounded-full border border-violet/35 bg-violet/10 px-3 py-1 text-violet-bright">
+              1 Internal Platform
+            </span>
+            <span className="rounded-full border border-sky-500/30 bg-sky-500/10 px-3 py-1 text-sky-300">
+              1 Personal Project
+            </span>
+            <span className="rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 text-zinc-300">
+              2 Portfolio Builds
+            </span>
           </div>
         </div>
       </section>
 
-      {/* Projects */}
+      {/* Projects Exhibition */}
       <section className="border-t border-white/[0.08] py-16 md:py-24">
-        <div className="mx-auto max-w-7xl px-6 space-y-10">
-          {SELECTED_WORK.map((project, index) => (
-            <article
-              key={project.id}
-              id={project.id}
-              className="grid overflow-hidden rounded-2xl border border-white/[0.08] bg-surface lg:grid-cols-12"
-            >
-              <div className="h-72 border-b border-white/[0.08] lg:col-span-5 lg:h-auto lg:min-h-[340px] lg:border-r lg:border-b-0">
-                <ProjectVisual type={project.visual} />
-              </div>
+        <div className="mx-auto max-w-7xl px-6 divide-y divide-white/[0.08]">
+          {SELECTED_WORK.map((project, index) => {
+            const reverse = index % 2 === 1;
+            return (
+              <article
+                key={project.id}
+                id={project.id}
+                className="group grid gap-10 py-14 first:pt-0 last:pb-0 lg:grid-cols-12 lg:items-center lg:gap-14"
+              >
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`relative block aspect-[16/10] overflow-hidden rounded-2xl border border-white/[0.08] bg-surface lg:col-span-7 ${
+                    reverse ? "lg:order-2" : "lg:order-1"
+                  }`}
+                  aria-label={`Visit ${project.title} live website`}
+                >
+                  <Image
+                    src={project.screenshot}
+                    alt={project.screenshotAlt}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 58vw"
+                    className="object-cover object-top transition-transform duration-700 ease-out-expo group-hover:scale-[1.03]"
+                  />
+                </a>
 
-              <div className="flex flex-col justify-between p-7 sm:p-10 lg:col-span-7">
-                <div>
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div className="flex items-center gap-3">
-                      <span className="font-mono text-xs text-mute2 tabular-nums">
-                        {`0${index + 1}`}
-                      </span>
-                      <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-violet-bright">
-                        {project.category}
-                      </span>
-                    </div>
-                    <span className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-mute">
-                      {project.type}
+                <div
+                  className={`lg:col-span-5 ${
+                    reverse ? "lg:order-1" : "lg:order-2"
+                  }`}
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-mute2 tabular-nums">
+                      {`0${index + 1}`} · {project.category}
+                    </span>
+                    <span
+                      className={`rounded-full border px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] ${badgeStyle(
+                        project.relationship
+                      )}`}
+                    >
+                      {project.relationship}
                     </span>
                   </div>
 
-                  <h2 className="mt-5 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+                  <h2 className="mt-5 font-display text-3xl font-semibold tracking-tight text-paper sm:text-4xl">
                     {project.title}
                   </h2>
 
-                  <p className="mt-3 text-sm leading-relaxed text-mute sm:text-base">
+                  <p className="mt-4 text-sm leading-relaxed text-mute sm:text-base">
                     {project.summary}
                   </p>
 
-                  <div className="mt-6 grid gap-5 border-t border-white/[0.07] pt-6 sm:grid-cols-2">
-                    <div>
-                      <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-mute2">
-                        Focus
-                      </p>
-                      <p className="mt-2 text-sm leading-relaxed text-zinc-300">
-                        {project.problem}
-                      </p>
-                    </div>
-                    <div>
-                      <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-mute2">
-                        Approach
-                      </p>
-                      <p className="mt-2 text-sm leading-relaxed text-zinc-300">
-                        {project.approach}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.07] pt-5">
-                  <div className="flex flex-wrap gap-2">
-                    {project.capabilities.map((cap) => (
-                      <span
-                        key={cap}
-                        className="rounded-md border border-white/[0.08] bg-ink px-2.5 py-1 font-mono text-[11px] text-zinc-300"
+                  <ul className="mt-6 space-y-2 border-t border-white/[0.07] pt-5">
+                    {project.highlights.map((line) => (
+                      <li
+                        key={line}
+                        className="flex items-start gap-2.5 text-sm text-zinc-300"
                       >
-                        {cap}
+                        <span
+                          className="mt-2 h-1 w-1 shrink-0 rounded-full bg-violet-bright"
+                          aria-hidden="true"
+                        />
+                        <span>{line}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="mt-6 flex flex-wrap gap-2">
+                    {project.stack.map((tech) => (
+                      <span
+                        key={tech}
+                        className="rounded-md border border-white/[0.08] bg-surface px-2.5 py-1 font-mono text-[11px] text-zinc-300"
+                      >
+                        {tech}
                       </span>
                     ))}
                   </div>
 
-                  {project.link ? (
+                  <div className="mt-8 flex flex-wrap items-center gap-4">
                     <a
-                      href={project.link.href}
+                      href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-sm font-medium text-paper transition hover:text-violet-bright"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-paper px-5 py-2.5 text-sm font-medium text-ink transition hover:bg-zinc-200"
                     >
-                      {project.link.label}
+                      Visit Live Website
                       <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                     </a>
-                  ) : (
-                    <Link
-                      href="/contact?service=Custom%20Requirements"
-                      className="inline-flex items-center gap-1.5 text-sm font-medium text-paper transition hover:text-violet-bright"
+                    <a
+                      href={project.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-5 py-2.5 text-sm font-medium text-paper transition hover:border-white/30 hover:bg-white/[0.04]"
                     >
-                      Discuss a similar build
-                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                    </Link>
-                  )}
+                      <Github className="h-4 w-4" aria-hidden="true" />
+                      GitHub Repo
+                    </a>
+                  </div>
                 </div>
-              </div>
-            </article>
-          ))}
+              </article>
+            );
+          })}
         </div>
       </section>
 

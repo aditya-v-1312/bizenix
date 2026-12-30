@@ -7,7 +7,7 @@ export const SITE = {
     "Businesses shouldn't just operate digitally. They should operate intelligently.",
   description:
     "BIZENIX is an intelligent business technology company helping startups, SMBs, and growing enterprises build digital infrastructure, adopt practical AI systems, and automate operations.",
-  email: "aditya@bizenix.in",
+  email: "adityadevbuilds@gmail.com",
   location: "Vadodara, Gujarat, India",
   availability: "Working with clients in India & worldwide",
   founder: {
@@ -202,75 +202,141 @@ export const PROCESS_STEPS = [
   },
 ] as const;
 
+export type WorkRelationship =
+  | "Client Project"
+  | "Portfolio Build"
+  | "Personal Project"
+  | "Internal Platform";
+
 export type WorkItem = {
   id: string;
   title: string;
-  type: "Internal Platform" | "Product Prototype" | "Analytics Project" | "Research Study";
+  relationship: WorkRelationship;
   category: string;
   summary: string;
-  problem: string;
-  approach: string;
-  capabilities: string[];
-  link?: { label: string; href: string };
-  visual: "platform" | "attendance" | "logistics" | "waste";
+  highlights: string[];
+  stack: string[];
+  liveUrl: string;
+  repoUrl: string;
+  screenshot: string;
+  screenshotAlt: string;
+  featured?: boolean;
 };
 
 export const SELECTED_WORK: WorkItem[] = [
   {
-    id: "bizenix-platform",
-    title: "BIZENIX Web Platform",
-    type: "Internal Platform",
-    category: "Digital Infrastructure",
+    id: "darsh-dream-tours",
+    title: "Darsh Dream Tours",
+    relationship: "Client Project",
+    category: "Travel & Tourism",
     summary:
-      "Our own digital headquarters—engineered for clear positioning, responsive performance, structured SEO, and direct project enquiry workflows.",
-    problem:
-      "Moving beyond a conventional agency site into an editorial technology platform that communicates both immediate services and long-term direction honestly.",
-    approach:
-      "Built on Next.js, TypeScript, and Tailwind CSS with intentional motion, validated server-side enquiry handling via Resend, and semantic SEO architecture.",
-    capabilities: ["Next.js", "TypeScript", "Tailwind CSS", "Resend API"],
-    link: { label: "View Live Site", href: "https://bizenix.in" },
-    visual: "platform",
+      "A boutique travel agency website for Vadodara-based Darsh Dream Tours, featuring curated domestic and international destinations, packages, a last-minute hotel desk, and customer enquiry flows.",
+    highlights: [
+      "Editorial travel presentation tailored to boutique itinerary planning",
+      "Dedicated Destinations, Packages & Stays, Visa Services, and Plan a Journey flows",
+      "Interactive travel concierge prompt and direct enquiry workflow",
+    ],
+    stack: ["Next.js 14", "TypeScript", "Tailwind CSS", "Framer Motion"],
+    liveUrl: "https://www.darshdreamtours.com/",
+    repoUrl: "https://github.com/aditya-v-1312/ddt",
+    screenshot: "/projects/darsh-dream-tours.jpg",
+    screenshotAlt:
+      "Darsh Dream Tours homepage showing curated travel hero, navigation, and travel concierge widget",
+    featured: true,
   },
   {
-    id: "smart-attendance-tracker",
-    title: "Smart Attendance Tracker",
-    type: "Product Prototype",
-    category: "Intelligent Tools",
+    id: "bluegreen-tours-and-travels",
+    title: "BlueGreen Tours & Travels",
+    relationship: "Client Project",
+    category: "Travel & Tourism",
     summary:
-      "An automated attendance management prototype designed to replace manual tracking with structured digital logging and quick reporting.",
-    problem:
-      "Manual attendance registers are slow to maintain, error-prone, and make identifying attendance patterns difficult.",
-    approach:
-      "Built a lightweight Python and Streamlit interface backed by SQL storage to streamline entry, record lookup, and summary reporting.",
-    capabilities: ["Python", "Streamlit", "SQL", "Workflow Design"],
-    visual: "attendance",
+      "A travel website for BlueGreen™ Tours and Travel showcasing domestic and international holidays, flights, 3★ to 5★ stays, visa assistance, and an interactive 4-step trip planner.",
+    highlights: [
+      "Built around the BlueGreen™ brand palette and multi-page navigation",
+      "Interactive 4-step Trip Planner alongside Destinations, Experiences, and Visa pages",
+      "Direct WhatsApp and trip concierge enquiry entry points",
+    ],
+    stack: ["Next.js 14", "TypeScript", "Tailwind CSS", "Framer Motion"],
+    liveUrl: "https://bluegreentoursandtravels.vercel.app/",
+    repoUrl: "https://github.com/aditya-v-1312/bluegreentoursandtravels",
+    screenshot: "/projects/bluegreen-tours.jpg",
+    screenshotAlt:
+      "BlueGreen Tours and Travel homepage showing holiday planning hero, urgent hotel desk, and WhatsApp CTA",
   },
   {
-    id: "logistics-operations-dashboard",
-    title: "Logistics Operations Dashboard",
-    type: "Analytics Project",
-    category: "Data & Business Intelligence",
+    id: "bizenix",
+    title: "BIZENIX",
+    relationship: "Internal Platform",
+    category: "Business Technology / Digital Development",
     summary:
-      "A business intelligence dashboard organizing operational logistics data into clear performance views for faster tracking and review.",
-    problem:
-      "Raw operational spreadsheets obscure bottlenecks, turnaround times, and shipment status patterns.",
-    approach:
-      "Structured and queried operational datasets with SQL and modeled interactive Power BI views focused on readability and practical decision-making.",
-    capabilities: ["Power BI", "SQL", "Data Modeling", "Reporting"],
-    visual: "logistics",
+      "The official BIZENIX website—representing our approach to digital development, intelligent systems, workflow automation, transparent starting pricing, and long-term Enterprise OS direction.",
+    highlights: [
+      "Three-stage positioning across Digital, Intelligence, and Enterprise OS vision",
+      "Interactive AI & workflow architecture explorer and curated project showcase",
+      "Validated Resend API enquiry pipeline and structured SEO metadata",
+    ],
+    stack: ["Next.js 15", "TypeScript", "Tailwind CSS", "Resend API"],
+    liveUrl: "https://bizenix.vercel.app/",
+    repoUrl: "https://github.com/aditya-v-1312/bizenix",
+    screenshot: "/projects/bizenix.jpg",
+    screenshotAlt:
+      "BIZENIX official website homepage showing Intelligence for the Next Era of Business headline and three-stage strip",
   },
   {
-    id: "urban-waste-management",
-    title: "Urban Waste Management Analysis",
-    type: "Research Study",
-    category: "Data Analysis & Research",
+    id: "aditya",
+    title: "ADITYA",
+    relationship: "Personal Project",
+    category: "Personal Developer Portfolio",
     summary:
-      "A data-driven research study examining urban waste handling patterns, gaps, and areas for systematic operational improvement.",
-    problem:
-      "Understanding how waste generation and collection metrics relate across urban categories requires structured cleanup and clear visualization.",
-    approach:
-      "Cleaned and analyzed multi-category datasets in Excel and Power BI to surface clear structural observations.",
-    capabilities: ["Power BI", "Excel", "Data Cleaning", "Research"],
-    visual: "waste",
+      "Aditya Chandiramani's bilingual (EN/FR) personal developer portfolio highlighting full-stack engineering, data science, and AI work with an interactive 3D globe experience.",
+    highlights: [
+      "Bilingual English / French localization powered by next-intl",
+      "Interactive WebGL 3D globe plotting global locations and journey arcs",
+      "Education, experience timeline, project showcase, and resume access",
+    ],
+    stack: ["Next.js 16", "React 19", "next-intl", "react-globe.gl"],
+    liveUrl: "https://adityachandiramani.vercel.app/",
+    repoUrl: "https://github.com/aditya-v-1312/ADITYA",
+    screenshot: "/projects/aditya.jpg",
+    screenshotAlt:
+      "Aditya Chandiramani personal developer portfolio featuring bilingual toggle and interactive 3D globe",
+  },
+  {
+    id: "payal",
+    title: "Payal",
+    relationship: "Portfolio Build",
+    category: "Personal Portfolio Website",
+    summary:
+      "A clean, dark-and-gold personal portfolio website for Payal Mulchandani highlighting digital marketing, web design services, skills, education, and project previews.",
+    highlights: [
+      "Editorial dark aesthetic with warm gold typography accents",
+      "Structured sections covering About, Skills, Portfolio, Services, Education, and Contact",
+      "Fast, zero-framework static build hosted on GitHub Pages",
+    ],
+    stack: ["HTML", "CSS", "JavaScript", "GitHub Pages"],
+    liveUrl: "https://aditya-v-1312.github.io/payal/",
+    repoUrl: "https://github.com/aditya-v-1312/payal",
+    screenshot: "/projects/payal.jpg",
+    screenshotAlt:
+      "Payal Mulchandani personal portfolio homepage showcasing digital marketing and web design services",
+  },
+  {
+    id: "hansita",
+    title: "Hansita",
+    relationship: "Portfolio Build",
+    category: "Personal Portfolio Website",
+    summary:
+      "A responsive personal portfolio website for Hansita Bundel showcasing WordPress design, digital marketing work, project thumbnails, skills, and downloadable resume access.",
+    highlights: [
+      "High-contrast dark navy and electric blue visual system",
+      "Structured navigation for About, Skills, Portfolio, Services, Education, and Contact",
+      "Lightweight static build hosted on GitHub Pages",
+    ],
+    stack: ["HTML", "CSS", "JavaScript", "GitHub Pages"],
+    liveUrl: "https://aditya-v-1312.github.io/hansita/",
+    repoUrl: "https://github.com/aditya-v-1312/hansita",
+    screenshot: "/projects/hansita.jpg",
+    screenshotAlt:
+      "Hansita Bundel personal portfolio homepage showcasing WordPress design and digital marketing work",
   },
 ];
