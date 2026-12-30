@@ -1,180 +1,169 @@
 import { Resend } from "resend";
 import { NextResponse } from "next/server";
+import { SITE } from "@/lib/site";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export async function POST(req: Request) {
   try {
-    const { name, email, company, message } = await req.json();
+    const body = await req.json();
 
-    await resend.emails.send({
-      from: "BIZENIX <aditya@bizenix.in>",
-      to: ["aditya@bizenix.in"],
+    const name = typeof body?.name === "string" ? body.name.trim() : "";
+    const email = typeof body?.email === "string" ? body.email.trim() : "";
+    const company = typeof body?.company === "string" ? body.company.trim() : "";
+    const service = typeof body?.service === "string" ? body.service.trim() : "";
+    const message = typeof body?.message === "string" ? body.message.trim() : "";
+
+    if (!name || name.length > 120) {
+      return NextResponse.json(
+        { success: false, error: "Please provide a valid name." },
+        { status: 400 }
+      );
+    }
+
+    if (!email || !EMAIL_REGEX.test(email) || email.length > 180) {
+      return NextResponse.json(
+        { success: false, error: "Please provide a valid email address." },
+        { status: 400 }
+      );
+    }
+
+    if (!message || message.length < 10 || message.length > 4000) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: "Please share a short summary of your project (at least 10 characters).",
+        },
+        { status: 400 }
+      );
+    }
+
+    const apiKey = process.env.RESEND_API_KEY;
+    if (!apiKey) {
+      console.error("Missing RESEND_API_KEY environment variable.");
+      return NextResponse.json(
+        {
+          success: false,
+          error: `Email service is temporarily unavailable. Please email ${SITE.email} directly.`,
+        },
+        { status: 500 }
+      );
+    }
+
+    const resend = new Resend(apiKey);
+
+    const safeName = escapeHtml(name);
+    const safeEmail = escapeHtml(email);
+    const safeCompany = company ? escapeHtml(company) : "Not provided";
+    const safeService = service ? escapeHtml(service) : "General Enquiry";
+    const safeMessage = escapeHtml(message).replace(/\r?\n/g, "<br>");
+
+    // Internal notification to BIZENIX
+    const adminResult = await resend.emails.send({
+      from: `BIZENIX <${SITE.email}>`,
+      to: [SITE.email],
       replyTo: email,
-      subject: `🚀 New Inquiry from ${name}`,
-
+      subject: `New Inquiry: ${name} (${service || "General"})`,
       html: `
-      <div style="font-family:Arial,sans-serif;max-width:650px;margin:auto;padding:30px;background:#111;color:#fff;border-radius:12px;">
+      <div style="font-family:Arial,sans-serif;max-width:640px;margin:auto;padding:32px;background:#09090B;color:#FAFAFA;border-radius:12px;border:1px solid #27272A;">
+        <p style="margin:0 0 8px;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#A78BFA;">BIZENIX Project Enquiry</p>
+        <h1 style="margin:0 0 28px;font-size:24px;font-weight:600;">New enquiry from ${safeName}</h1>
 
-        <h1 style="margin-bottom:30px;">
-          🚀 New Project Inquiry
-        </h1>
+        <table style="width:100%;border-collapse:collapse;font-size:14px;line-height:1.6;">
+          <tr><td style="padding:8px 0;color:#A1A1AA;width:130px;">Name</td><td style="padding:8px 0;color:#FAFAFA;">${safeName}</td></tr>
+          <tr><td style="padding:8px 0;color:#A1A1AA;">Email</td><td style="padding:8px 0;color:#FAFAFA;">${safeEmail}</td></tr>
+          <tr><td style="padding:8px 0;color:#A1A1AA;">Company</td><td style="padding:8px 0;color:#FAFAFA;">${safeCompany}</td></tr>
+          <tr><td style="padding:8px 0;color:#A1A1AA;">Service Interest</td><td style="padding:8px 0;color:#FAFAFA;">${safeService}</td></tr>
+        </table>
 
-        <p><strong>Name</strong><br>${name}</p>
+        <hr style="margin:24px 0;border:none;border-top:1px solid #27272A;"/>
 
-        <p><strong>Email</strong><br>${email}</p>
+        <h2 style="margin:0 0 12px;font-size:14px;text-transform:uppercase;letter-spacing:0.12em;color:#A1A1AA;">Project Details</h2>
+        <p style="margin:0;font-size:15px;line-height:1.7;color:#E4E4E7;">${safeMessage}</p>
 
-        <p><strong>Company</strong><br>${company || "Not Provided"}</p>
-
-        <hr style="margin:30px 0;border-color:#333"/>
-
-        <h3>Project Details</h3>
-
-        <p style="line-height:1.7;">
-          ${message.replace(/\n/g, "<br>")}
-        </p>
-
-        <hr style="margin:30px 0;border-color:#333"/>
-
-        <p style="color:#999;">
-          Sent via https://bizenix.in
-        </p>
-
+        <hr style="margin:28px 0 16px;border:none;border-top:1px solid #27272A;"/>
+        <p style="margin:0;font-size:12px;color:#71717A;">Sent via ${SITE.url}/contact</p>
       </div>
       `,
     });
-    await resend.emails.send({
-      from: "BIZENIX <aditya@bizenix.in>",
+
+    if (adminResult.error) {
+      console.error("Resend admin notification error:", adminResult.error);
+      return NextResponse.json(
+        {
+          success: false,
+          error: `Unable to send your message right now. Please email ${SITE.email} directly.`,
+        },
+        { status: 500 }
+      );
+    }
+
+    // Acknowledgement email to the sender (non-fatal if it fails after internal send succeeded)
+    const ackResult = await resend.emails.send({
+      from: `BIZENIX <${SITE.email}>`,
       to: [email],
-      replyTo: "aditya@bizenix.in",
-
-      subject: "We've received your inquiry | BIZENIX",
-
+      replyTo: SITE.email,
+      subject: "We received your enquiry | BIZENIX",
       html: `
-  <div style="
-      max-width:650px;
-      margin:auto;
-      background:#0b0b0b;
-      color:#ffffff;
-      font-family:Arial,sans-serif;
-      border-radius:20px;
-      overflow:hidden;
-      border:1px solid #262626;
-  ">
+      <div style="max-width:640px;margin:auto;background:#09090B;color:#FAFAFA;font-family:Arial,sans-serif;border-radius:16px;overflow:hidden;border:1px solid #27272A;">
+        <div style="padding:36px 40px;border-bottom:1px solid #27272A;">
+          <p style="margin:0;font-size:20px;font-weight:700;letter-spacing:0.12em;color:#FAFAFA;">BIZENIX</p>
+          <p style="margin:6px 0 0;font-size:13px;color:#A1A1AA;">${SITE.tagline}</p>
+        </div>
 
-    <div style="
-        padding:50px;
-        text-align:center;
-        background:linear-gradient(135deg,#7c3aed,#4f46e5);
-    ">
+        <div style="padding:36px 40px;">
+          <h2 style="margin:0 0 16px;font-size:20px;font-weight:600;">Hi ${safeName},</h2>
 
-      <h1 style="margin:0;font-size:38px;">
-        BIZENIX
-      </h1>
+          <p style="margin:0 0 16px;font-size:15px;line-height:1.7;color:#D4D4D8;">
+            Thank you for reaching out to <strong>BIZENIX</strong>. We&rsquo;ve received your enquiry regarding <strong>${safeService}</strong>.
+          </p>
 
-      <p style="margin-top:10px;opacity:.9;">
-        Helping Businesses Grow Digitally
-      </p>
+          <div style="margin:28px 0;padding:20px 24px;border-radius:12px;background:#101014;border:1px solid #27272A;">
+            <p style="margin:0 0 10px;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#A78BFA;">What happens next</p>
+            <p style="margin:0 0 8px;font-size:14px;line-height:1.6;color:#D4D4D8;">1. We review your requirements and goals.</p>
+            <p style="margin:0 0 8px;font-size:14px;line-height:1.6;color:#D4D4D8;">2. If helpful, we suggest a brief discovery conversation.</p>
+            <p style="margin:0;font-size:14px;line-height:1.6;color:#D4D4D8;">3. You receive a clear, tailored response within 24 hours.</p>
+          </div>
 
-    </div>
+          <p style="margin:0 0 24px;font-size:14px;line-height:1.7;color:#A1A1AA;">
+            If you want to share extra context or links, simply reply to this email.
+          </p>
 
-    <div style="padding:45px;">
+          <p style="margin:0;font-size:14px;line-height:1.6;color:#FAFAFA;">
+            <strong>${SITE.founder.name}</strong><br/>
+            <span style="color:#A1A1AA;">${SITE.founder.role}, ${SITE.name}</span>
+          </p>
+        </div>
 
-      <h2 style="margin-top:0;">
-        Hi ${name},
-      </h2>
-
-      <p style="font-size:16px;line-height:1.8;color:#d4d4d4;">
-        Thank you for contacting <strong>BIZENIX</strong>.
-      </p>
-
-      <p style="font-size:16px;line-height:1.8;color:#d4d4d4;">
-        We've successfully received your inquiry and appreciate you taking the
-        time to tell us about your project.
-      </p>
-
-      <div style="
-          margin:35px 0;
-          padding:25px;
-          border-radius:16px;
-          background:#161616;
-          border:1px solid #2e2e2e;
-      ">
-
-        <h3 style="margin-top:0;">
-          What happens next?
-        </h3>
-
-        <p style="line-height:1.8;color:#d4d4d4;">
-        ✅ We'll carefully review your requirements.
-        </p>
-
-        <p style="line-height:1.8;color:#d4d4d4;">
-        ✅ If needed, we'll schedule a quick discovery call.
-        </p>
-
-        <p style="line-height:1.8;color:#d4d4d4;">
-        ✅ You'll receive a personalised response within 24 hours.
-        </p>
-
+        <div style="padding:20px 40px;background:#101014;border-top:1px solid #27272A;font-size:12px;color:#71717A;">
+          <a href="${SITE.url}" style="color:#A78BFA;text-decoration:none;">bizenix.in</a> &middot; ${SITE.descriptor}
+        </div>
       </div>
-
-      <p style="font-size:16px;line-height:1.8;color:#d4d4d4;">
-        If you'd like to add anything else, simply reply to this email.
-      </p>
-
-      <p style="margin-top:40px;">
-        Looking forward to working with you.
-      </p>
-
-      <p>
-        <strong>Aditya Chandiramani</strong><br>
-        Founder, BIZENIX
-      </p>
-
-    </div>
-
-    <div style="
-        text-align:center;
-        padding:25px;
-        background:#111111;
-        border-top:1px solid #262626;
-    ">
-
-      <a
-        href="https://bizenix.in"
-        style="
-            color:#a78bfa;
-            text-decoration:none;
-            font-weight:bold;
-        "
-      >
-        www.bizenix.in
-      </a>
-
-      <p style="margin-top:12px;color:#777;font-size:13px;">
-        This is an automated acknowledgement confirming we've received your message.
-      </p>
-
-    </div>
-
-  </div>
-  `,
+      `,
     });
 
-    return NextResponse.json({
-      success: true,
-    });
+    if (ackResult.error) {
+      console.error("Resend acknowledgement email error:", ackResult.error);
+    }
+
+    return NextResponse.json({ success: true });
   } catch (error) {
-    console.error(error);
-
+    console.error("Contact API error:", error);
     return NextResponse.json(
       {
         success: false,
+        error: `Something went wrong. Please email ${SITE.email} directly.`,
       },
-      {
-        status: 500,
-      },
+      { status: 500 }
     );
   }
 }

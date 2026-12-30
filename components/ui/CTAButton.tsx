@@ -1,37 +1,47 @@
-"use client";
-
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 interface Props {
   href: string;
   children: React.ReactNode;
+  variant?: "primary" | "secondary" | "compact";
+  className?: string;
+  showArrow?: boolean;
 }
 
-export default function CTAButton({ href, children }: Props) {
+export default function CTAButton({
+  href,
+  children,
+  variant = "primary",
+  className,
+  showArrow = true,
+}: Props) {
+  const variants = {
+    primary:
+      "bg-paper text-ink hover:bg-zinc-200 px-6 py-3 text-sm font-medium",
+    secondary:
+      "border border-white/15 bg-white/[0.02] text-paper hover:border-white/30 hover:bg-white/[0.06] px-6 py-3 text-sm font-medium",
+    compact:
+      "bg-paper text-ink hover:bg-zinc-200 px-4 py-2 text-[13px] font-medium",
+  };
+
   return (
     <Link
       href={href}
-      className="
-      group
-      inline-flex
-      items-center
-      gap-3
-      rounded-full
-      bg-white
-      text-black
-      px-6
-      py-3
-      font-semibold
-      transition-all
-      duration-300
-      hover:scale-105
-      hover:shadow-[0_0_40px_rgba(255,255,255,.25)]
-      "
+      className={cn(
+        "group inline-flex items-center justify-center gap-2 rounded-full transition-all duration-200 whitespace-nowrap",
+        variants[variant],
+        className
+      )}
     >
       {children}
-
-      <ArrowRight size={18} className="transition group-hover:translate-x-1" />
+      {showArrow && (
+        <ArrowRight
+          className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+          aria-hidden="true"
+        />
+      )}
     </Link>
   );
 }

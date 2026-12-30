@@ -1,146 +1,130 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, Compass, ChevronDown } from "lucide-react";
-import HeroBackground from "./HeroBackground";
-import MagneticButton from "@/components/ui/MagneticButton";
-import AnimatedCounter from "@/components/ui/AnimatedCounter";
+import { ArrowRight, ArrowDown } from "lucide-react";
+import { SITE } from "@/lib/site";
 
-const HEADLINE_WORDS = ["Building", "Digital", "Businesses."];
-
-const STATS = [
-  { value: 5, suffix: "+", label: "Projects Completed" },
-  { value: 2, suffix: "+", label: "Years of Experience" },
-  { value: 5, suffix: "+", label: "Clients Served" },
-  { value: 2, suffix: "+", label: "Years Learning" },
+const STAGES_STRIP = [
+  { num: "01", label: "BIZENIX Digital", status: "Available" },
+  { num: "02", label: "BIZENIX Intelligence", status: "Active Focus" },
+  { num: "03", label: "Enterprise OS", status: "Long-Term Vision" },
 ];
-
-const container = {
-  hidden: {},
-  show: {
-    transition: { staggerChildren: 0.12, delayChildren: 0.3 },
-  },
-};
-
-const wordReveal = {
-  hidden: { y: "110%", opacity: 0 },
-  show: {
-    y: "0%",
-    opacity: 1,
-    transition: { duration: 0.9, ease: [0.16, 1, 0.3, 1] },
-  },
-};
 
 export default function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-[100svh] w-full flex-col items-center justify-center px-6"
+      className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-ink pt-28 pb-10 sm:pt-36 md:pt-40"
     >
-      <HeroBackground />
+      {/* Subtle architectural grid & single soft top light */}
+      <div
+        className="pointer-events-none absolute inset-0 bg-architectural opacity-[0.45] [mask-image:radial-gradient(ellipse_75%_60%_at_50%_30%,#000_20%,transparent_80%)]"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 h-[560px] bg-radial-accent"
+        aria-hidden="true"
+      />
 
-      <div className="relative z-10 flex w-full max-w-5xl flex-col items-center text-center">
-        {/* Eyebrow */}
+      {/* Main Content */}
+      <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center px-6 text-center py-8">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="mb-8 flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-1.5 font-mono text-xs uppercase tracking-widest text-mute"
+          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          className="mb-8 inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.03] px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-mute"
         >
-          <span className="h-1.5 w-1.5 rounded-full bg-violet-bright" />
-          Digital Growth Studio
+          <span className="h-1.5 w-1.5 rounded-full bg-violet-bright" aria-hidden="true" />
+          <span>{SITE.descriptor}</span>
         </motion.div>
 
-        {/* Headline — assembles in word by word */}
         <motion.h1
-          variants={container}
-          initial="hidden"
-          animate="show"
-          className="font-display text-[13vw] font-semibold leading-[0.95] tracking-tightest2 sm:text-[9vw] lg:text-[6.2vw]"
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+          className="font-display text-4xl font-semibold leading-[1.04] tracking-tightest2 text-paper sm:text-6xl lg:text-[72px]"
         >
-          {HEADLINE_WORDS.map((word) => (
-            <span
-              key={word}
-              className="inline-block overflow-hidden pb-2 pr-[0.22em] align-top"
-            >
-              <motion.span
-                variants={wordReveal}
-                className={
-                  word === "Businesses."
-                    ? "inline-block bg-gradient-to-r from-violet-bright to-violet bg-clip-text text-transparent"
-                    : "inline-block"
-                }
-              >
-                {word}
-              </motion.span>
-            </span>
-          ))}
+          Intelligence for the{" "}
+          <span className="text-zinc-400">Next Era of Business.</span>
         </motion.h1>
 
-        {/* Subtitle */}
         <motion.p
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 1.1, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-8 max-w-xl text-balance text-lg text-mute sm:text-xl"
+          transition={{ duration: 0.65, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-7 max-w-2xl text-balance text-base leading-relaxed text-mute sm:text-lg md:text-[19px]"
         >
-          We design, build and grow digital experiences through websites,
-          branding, marketing and AI.
+          We build digital experiences, intelligent systems, and AI-powered
+          solutions that help businesses work smarter, move faster, and grow
+          further.
         </motion.p>
 
-        {/* CTAs */}
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 1.3, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-10 flex flex-col items-center gap-4 sm:flex-row"
+          transition={{ duration: 0.6, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-10 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row sm:gap-4"
         >
-          <MagneticButton href="#contact" variant="primary">
+          <Link
+            href="/contact"
+            className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-paper px-7 py-3.5 text-sm font-medium text-ink transition hover:bg-zinc-200 sm:w-auto"
+          >
             Start a Project
-            <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-          </MagneticButton>
-          <MagneticButton href="#portfolio" variant="ghost">
-            <Compass className="h-4 w-4" />
-            View Portfolio
-          </MagneticButton>
-        </motion.div>
-
-        {/* Stats */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 1.6, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-20 grid w-full max-w-3xl grid-cols-2 gap-x-6 gap-y-10 border-t border-white/[0.08] pt-10 sm:grid-cols-4"
-        >
-          {STATS.map((stat) => (
-            <div key={stat.label} className="flex flex-col items-center">
-              <AnimatedCounter
-                end={stat.value}
-                suffix={stat.suffix}
-                className="font-display text-3xl font-semibold text-paper sm:text-4xl"
-              />
-              <span className="mt-2 text-center font-mono text-[11px] uppercase tracking-widest text-mute2">
-                {stat.label}
-              </span>
-            </div>
-          ))}
+            <ArrowRight
+              className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+              aria-hidden="true"
+            />
+          </Link>
+          <Link
+            href="#what-we-do"
+            className="group inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.02] px-7 py-3.5 text-sm font-medium text-paper transition hover:border-white/30 hover:bg-white/[0.06] sm:w-auto"
+          >
+            Explore What We Do
+            <ArrowDown
+              className="h-4 w-4 text-mute transition-transform duration-200 group-hover:translate-y-0.5 group-hover:text-paper"
+              aria-hidden="true"
+            />
+          </Link>
         </motion.div>
       </div>
 
-      {/* Scroll indicator */}
+      {/* Bottom Three-Stage Architecture Strip (in flow — never overlaps mobile stats) */}
       <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1, y: [0, 8, 0] }}
-        transition={{
-          opacity: { duration: 1, delay: 2 },
-          y: { duration: 1.8, repeat: Infinity, ease: "easeInOut", delay: 2 },
-        }}
-        className="absolute bottom-8 z-10 flex flex-col items-center gap-1 text-mute2"
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7, delay: 0.32, ease: [0.16, 1, 0.3, 1] }}
+        className="relative z-10 mx-auto w-full max-w-6xl px-6 pt-12"
       >
-        <span className="font-mono text-[10px] uppercase tracking-widest">
-          Scroll
-        </span>
-        <ChevronDown className="h-4 w-4" />
+        <div className="grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-white/[0.08] bg-white/[0.08] sm:grid-cols-3">
+          {STAGES_STRIP.map((stage, idx) => (
+            <Link
+              key={stage.num}
+              href={idx === 2 ? "#vision" : "#what-we-do"}
+              className="group flex items-center justify-between bg-ink px-5 py-4 transition-colors duration-200 hover:bg-surface"
+            >
+              <div className="flex items-center gap-3.5">
+                <span className="font-mono text-xs text-mute2 tabular-nums">
+                  {stage.num}
+                </span>
+                <span className="text-sm font-medium text-paper">
+                  {stage.label}
+                </span>
+              </div>
+              <span
+                className={`font-mono text-[10px] uppercase tracking-[0.14em] ${
+                  idx === 0
+                    ? "text-emerald-400/90"
+                    : idx === 1
+                    ? "text-violet-bright"
+                    : "text-mute2"
+                }`}
+              >
+                {stage.status}
+              </span>
+            </Link>
+          ))}
+        </div>
       </motion.div>
     </section>
   );

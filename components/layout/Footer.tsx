@@ -1,93 +1,138 @@
-"use client";
-
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { BrandMark } from "@/components/ui/Logo";
+import { SITE } from "@/lib/site";
 
 export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-white/10 bg-black">
-      <div className="mx-auto max-w-7xl px-6 py-20">
-        <div className="grid gap-16 lg:grid-cols-4">
+    <footer className="border-t border-white/[0.08] bg-ink">
+      <div className="mx-auto max-w-7xl px-6 py-16 md:py-20">
+        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand */}
+          <div className="lg:col-span-4">
+            <Link href="/" className="inline-flex items-center gap-2.5">
+              <BrandMark className="h-6 w-auto" />
+              <span className="font-display text-lg font-semibold tracking-[0.12em] text-paper">
+                {SITE.name}
+              </span>
+            </Link>
 
-          <div>
-            <h2 className="text-3xl font-black">BIZENIX</h2>
-
-            <p className="mt-6 leading-8 text-zinc-400">
-              Building Digital Businesses.
-              <br />
-              Helping startups, businesses and entrepreneurs establish a
-              powerful digital presence.
+            <p className="mt-5 max-w-xs text-sm leading-relaxed text-mute">
+              {SITE.tagline}
+            </p>
+            <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.16em] text-mute2">
+              {SITE.descriptor}
             </p>
           </div>
 
-          {/* Navigation */}
-
-          <div>
-            <h3 className="font-semibold text-lg">Navigation</h3>
-
-            <div className="mt-6 flex flex-col gap-4 text-zinc-400">
-              <Link href="/">Home</Link>
-
-              <Link href="/services">Services</Link>
-
-              <Link href="/founder">Founder</Link>
-
-              <Link href="/contact">Contact</Link>
-            </div>
+          {/* Company */}
+          <div className="lg:col-span-2">
+            <h3 className="font-mono text-[11px] uppercase tracking-[0.18em] text-mute2">
+              Company
+            </h3>
+            <ul className="mt-5 space-y-3 text-sm text-mute">
+              <li>
+                <Link href="/" className="transition hover:text-paper">
+                  Home
+                </Link>
+              </li>
+              <li>
+                <Link href="/services" className="transition hover:text-paper">
+                  Services
+                </Link>
+              </li>
+              <li>
+                <Link href="/portfolio" className="transition hover:text-paper">
+                  Selected Work
+                </Link>
+              </li>
+              <li>
+                <Link href="/#vision" className="transition hover:text-paper">
+                  Enterprise OS Vision
+                </Link>
+              </li>
+              <li>
+                <Link href="/founder" className="transition hover:text-paper">
+                  Founder
+                </Link>
+              </li>
+            </ul>
           </div>
 
-          {/* Services */}
-
-          <div>
-            <h3 className="font-semibold text-lg">Services</h3>
-
-            <div className="mt-6 flex flex-col gap-4 text-zinc-400">
-              <Link href="/web-development">Web Development</Link>
-
-              <Link href="/branding">Branding</Link>
-
-              <Link href="/digital-marketing">Digital Marketing</Link>
-
-              <Link href="/ai-automation">AI Automation</Link>
-
-              <Link href="/business-analytics">Business Analytics</Link>
-
-              <Link href="/growth-strategy">Growth Strategy</Link>
-            </div>
+          {/* Capabilities */}
+          <div className="lg:col-span-3">
+            <h3 className="font-mono text-[11px] uppercase tracking-[0.18em] text-mute2">
+              Capabilities
+            </h3>
+            <ul className="mt-5 space-y-3 text-sm text-mute">
+              <li>
+                <Link href="/web-development" className="transition hover:text-paper">
+                  Web Development
+                </Link>
+              </li>
+              <li>
+                <Link href="/ai-automation" className="transition hover:text-paper">
+                  AI & Workflow Automation
+                </Link>
+              </li>
+              <li>
+                <Link href="/business-analytics" className="transition hover:text-paper">
+                  Data & Business Analytics
+                </Link>
+              </li>
+              <li>
+                <Link href="/branding" className="transition hover:text-paper">
+                  Brand Identity
+                </Link>
+              </li>
+              <li>
+                <Link href="/digital-marketing" className="transition hover:text-paper">
+                  Digital Marketing
+                </Link>
+              </li>
+              <li>
+                <Link href="/growth-strategy" className="transition hover:text-paper">
+                  Growth Strategy
+                </Link>
+              </li>
+            </ul>
           </div>
 
           {/* Contact */}
-
-          <div>
-            <h3 className="font-semibold text-lg">Contact</h3>
-
-            <div className="mt-6 space-y-4 text-zinc-400">
-              <p>aditya@bizenix.in</p>
-
-              <p>Vadodara, Gujarat</p>
-
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 font-medium text-white"
-              >
-                Start a Project
-                <ArrowUpRight size={18} />
-              </Link>
+          <div className="lg:col-span-3">
+            <h3 className="font-mono text-[11px] uppercase tracking-[0.18em] text-mute2">
+              Connect
+            </h3>
+            <div className="mt-5 space-y-3 text-sm text-mute">
+              <p>
+                <a
+                  href={`mailto:${SITE.email}`}
+                  className="text-paper transition hover:text-violet-bright"
+                >
+                  {SITE.email}
+                </a>
+              </p>
+              <p>{SITE.location}</p>
+              <p className="text-mute2">{SITE.availability}</p>
+              <div className="pt-2">
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center gap-1.5 font-medium text-paper transition hover:text-violet-bright"
+                >
+                  Start a Project
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
             </div>
           </div>
         </div>
 
-        {/* Bottom */}
-
-        <div className="mt-20 flex flex-col items-center justify-between gap-6 border-t border-white/10 pt-8 text-sm text-zinc-500 md:flex-row">
-          <p>© {year} BIZENIX. All rights reserved.</p>
-
+        <div className="mt-16 flex flex-col items-start justify-between gap-4 border-t border-white/[0.08] pt-8 text-xs text-mute2 sm:flex-row sm:items-center">
+          <p>© {year} {SITE.name}. All rights reserved.</p>
           <p>
-            Designed & Developed by{" "}
-            <span className="font-semibold text-white">BIZENIX</span>
+            bizenix.in · Built for intelligent business operations.
           </p>
         </div>
       </div>

@@ -1,56 +1,57 @@
-@import url("https://api.fontshare.com/v2/css?f[]=clash-display@600,700&f[]=satoshi@400,500,700,900&display=swap");
+@import url("https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=satoshi@400,500,700&f[]=jetbrains-mono@400,500&display=swap");
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --font-display: "Clash Display", ui-sans-serif, sans-serif;
-  --font-body: "Satoshi", ui-sans-serif, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-display: "Clash Display", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-body: "Satoshi", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 * {
-  scrollbar-color: rgba(124, 58, 237, 0.4) transparent;
+  scrollbar-color: rgba(161, 161, 170, 0.28) transparent;
 }
 
 html {
-  background: #0a0a0f;
+  background: #09090b;
+  scroll-padding-top: 96px;
 }
 
 body {
-  background: #0a0a0f;
+  background: #09090b;
   color: #fafafa;
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+  text-rendering: optimizeLegibility;
 }
 
 ::selection {
-  background: rgba(124, 58, 237, 0.4);
+  background: rgba(124, 58, 237, 0.35);
   color: #fafafa;
 }
 
-/* Visible keyboard focus, always */
 :focus-visible {
   outline: 2px solid #a78bfa;
   outline-offset: 3px;
-  border-radius: 2px;
+  border-radius: 4px;
 }
 
-/* Custom scrollbar (webkit) */
 ::-webkit-scrollbar {
-  width: 10px;
+  width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #0a0a0f;
+  background: #09090b;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(124, 58, 237, 0.35);
+  background: rgba(255, 255, 255, 0.14);
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(124, 58, 237, 0.55);
+  background: rgba(255, 255, 255, 0.26);
 }
 
 .font-display {
@@ -60,15 +61,19 @@ body {
   font-family: var(--font-mono);
 }
 
-/* Glass panel utility */
-.glass {
-  background: rgba(17, 17, 22, 0.55);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+/* Subtle architectural grid overlay */
+.bg-architectural {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 72px 72px;
 }
 
-/* Respect reduced motion system-wide */
+/* Tabular numerals for pricing & indices */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

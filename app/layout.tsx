@@ -1,55 +1,53 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import SmoothScroll from "@/components/layout/SmoothScroll";
-import Loader from "@/components/layout/Loader";
-import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import { SITE } from "@/lib/site";
+import "./globals.css";
 
-const SITE_URL = "https://bizenix.in";
+export const viewport: Viewport = {
+  themeColor: "#09090B",
+  width: "device-width",
+  initialScale: 1,
+};
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
+  metadataBase: new URL(SITE.url),
   title: {
-    default: "BIZENIX — Building Digital Businesses.",
-    template: "%s — BIZENIX",
+    default: `${SITE.name} — ${SITE.tagline}`,
+    template: `%s — ${SITE.name}`,
   },
-  description:
-    "BIZENIX is a digital growth studio helping startups, businesses and entrepreneurs build their online presence through websites, branding, digital marketing, and AI automation.",
+  description: SITE.description,
   keywords: [
     "BIZENIX",
-    "digital agency",
-    "web development",
-    "brand identity",
-    "digital marketing",
-    "AI automation",
-    "UI/UX design",
+    "intelligent business technology",
+    "web development India",
+    "AI chatbots for business",
+    "workflow automation",
+    "business process automation",
+    "custom web applications",
+    "AI agents",
+    "business intelligence",
+    "digital infrastructure",
   ],
-  authors: [{ name: "BIZENIX" }],
-  creator: "Aditya Chandiramani",
-  publisher: "BIZENIX",
+  authors: [{ name: SITE.name, url: SITE.url }],
+  creator: SITE.founder.name,
+  publisher: SITE.name,
   openGraph: {
     type: "website",
-    url: SITE_URL,
-    title: "BIZENIX — Building Digital Businesses.",
-    description:
-      "We design, build and grow digital experiences through websites, branding, marketing and AI.",
-    siteName: "BIZENIX",
-    images: [
-      { url: "/og-image.jpg", width: 1200, height: 630, alt: "BIZENIX" },
-    ],
+    url: SITE.url,
+    title: `${SITE.name} — ${SITE.tagline}`,
+    description: `${SITE.descriptor} ${SITE.philosophy}`,
+    siteName: SITE.name,
+    locale: "en_IN",
   },
   twitter: {
     card: "summary_large_image",
-    title: "BIZENIX — Building Digital Businesses.",
-    description:
-      "We design, build and grow digital experiences through websites, branding, marketing and AI.",
-    images: ["/og-image.jpg"],
+    title: `${SITE.name} — ${SITE.tagline}`,
+    description: `${SITE.descriptor} ${SITE.philosophy}`,
   },
   alternates: {
     canonical: "/",
-  },
-  icons: {
-    icon: "/favicon.ico",
   },
   robots: {
     index: true,
@@ -64,18 +62,56 @@ export const metadata: Metadata = {
   },
 };
 
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE.url}/#organization`,
+      name: SITE.name,
+      url: SITE.url,
+      email: SITE.email,
+      slogan: SITE.tagline,
+      description: SITE.description,
+      founder: {
+        "@type": "Person",
+        name: SITE.founder.name,
+        sameAs: [SITE.founder.linkedin],
+      },
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Vadodara",
+        addressRegion: "Gujarat",
+        addressCountry: "IN",
+      },
+      areaServed: ["IN", "Worldwide"],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE.url}/#website`,
+      url: SITE.url,
+      name: SITE.name,
+      description: SITE.description,
+      publisher: {
+        "@id": `${SITE.url}/#organization`,
+      },
+    },
+  ],
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className="scroll-smooth">
-      <body className="font-body bg-ink text-paper antialiased">
-        <Loader />
-
+      <body className="font-body bg-ink text-paper antialiased min-h-screen flex flex-col">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
         <Navbar />
-
         <SmoothScroll>
-          {children}
+          <div className="flex-1">{children}</div>
           <Footer />
         </SmoothScroll>
       </body>

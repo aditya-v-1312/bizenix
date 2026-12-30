@@ -1,129 +1,91 @@
 "use client";
 
-import { motion } from "framer-motion";
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { motion } from "framer-motion";
+import { ArrowRight, Mail } from "lucide-react";
+import { SITE } from "@/lib/site";
 
 export default function CTA() {
   return (
-    <section className="relative overflow-hidden py-44 bg-black">
-      {/* Massive Background Logo */}
+    <section
+      id="contact-cta"
+      className="relative overflow-hidden border-t border-white/[0.08] bg-ink py-24 md:py-32"
+    >
+      <div
+        className="pointer-events-none absolute inset-0 bg-architectural opacity-[0.3] [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,#000_10%,transparent_75%)]"
+        aria-hidden="true"
+      />
 
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-        <motion.div
-          animate={{
-            rotate: [0, 3, 0],
-            scale: [1, 1.03, 1],
-          }}
-          transition={{
-            duration: 14,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-          className="opacity-[0.04]"
-        >
-          <Image
-            src="/logo.png"
-            alt="BIZENIX"
-            width={900}
-            height={900}
-            priority
-          />
-        </motion.div>
-      </div>
-
-      {/* Purple Glow */}
-
-      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[900px] bg-purple-600/10 blur-[220px] rounded-full" />
-
-      {/* Content */}
-
-      <div className="relative z-10 max-w-5xl mx-auto px-6 text-center">
+      <div className="relative z-10 mx-auto max-w-4xl px-6 text-center">
         <motion.p
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="uppercase tracking-[0.35em] text-purple-400 mb-6"
+          viewport={{ once: true, amount: 0.2 }}
+          className="font-mono text-[11px] uppercase tracking-[0.2em] text-violet-bright"
         >
-          Start Your Journey
+          Let&rsquo;s Build Something Intelligent
         </motion.p>
 
         <motion.h2
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="text-5xl md:text-7xl lg:text-8xl font-black text-white leading-tight"
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-5 font-display text-4xl font-semibold leading-[1.08] tracking-tightest2 text-paper sm:text-5xl lg:text-6xl"
         >
-          Ready to Build
-          <span className="block text-purple-400">Something Exceptional?</span>
+          Ready to make your business work smarter?
         </motion.h2>
 
         <motion.p
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.2 }}
-          className="text-zinc-400 text-xl leading-relaxed mt-10 max-w-3xl mx-auto"
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.55, delay: 0.08 }}
+          className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-mute sm:text-lg"
         >
-          Whether you're launching a startup, redesigning your business or
-          creating your next big idea, BIZENIX is ready to turn your vision into
-          a premium digital experience.
+          Whether you need a modern website, an AI assistant for customer
+          enquiries, or automated workflows that save hours every week—tell us
+          what you&rsquo;re building and we&rsquo;ll recommend a practical path
+          forward.
         </motion.p>
 
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.35 }}
-          className="flex flex-col md:flex-row justify-center gap-6 mt-14"
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.5, delay: 0.16 }}
+          className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4"
         >
           <Link
-            href="mailto:hello@bizenix.in"
-            className="
-            group
-            inline-flex
-            items-center
-            justify-center
-            gap-3
-            rounded-full
-            bg-white
-            text-black
-            font-semibold
-            px-10
-            py-5
-            transition-all
-            duration-300
-            hover:scale-105
-            hover:shadow-[0_0_45px_rgba(255,255,255,.3)]
-            "
+            href="/contact"
+            className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-paper px-8 py-3.5 text-sm font-medium text-ink transition hover:bg-zinc-200 sm:w-auto"
           >
-            Start Your Project
+            Start a Project
             <ArrowRight
-              className="group-hover:translate-x-1 transition"
-              size={18}
+              className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+              aria-hidden="true"
             />
           </Link>
 
-          <Link
-            href="/founder"
-            className="
-            rounded-full
-            border
-            border-white/15
-            px-10
-            py-5
-            text-white
-            transition-all
-            duration-300
-            hover:border-purple-500
-            hover:bg-white/5
-            "
+          <a
+            href={`mailto:${SITE.email}`}
+            className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.02] px-8 py-3.5 text-sm font-medium text-paper transition hover:border-white/30 hover:bg-white/[0.06] sm:w-auto"
           >
-            Meet The Founder
-          </Link>
+            <Mail className="h-4 w-4 text-mute" aria-hidden="true" />
+            Get in Touch
+          </a>
         </motion.div>
+
+        <p className="mt-6 font-mono text-xs text-mute2">
+          Direct email:{" "}
+          <a
+            href={`mailto:${SITE.email}`}
+            className="text-mute underline underline-offset-4 transition hover:text-paper"
+          >
+            {SITE.email}
+          </a>{" "}
+          · Typical response within 24 hours
+        </p>
       </div>
     </section>
   );

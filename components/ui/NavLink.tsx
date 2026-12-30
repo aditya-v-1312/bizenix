@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { usePathname } from "next/navigation";
 
 interface Props {
@@ -11,32 +10,20 @@ interface Props {
 
 export default function NavLink({ href, children }: Props) {
   const pathname = usePathname();
-
-  const active = pathname === href;
+  const isAnchor = href.startsWith("/#");
+  const active = !isAnchor && pathname === href;
 
   return (
-    <Link href={href} className="relative py-2 text-sm font-medium">
-      <span
-        className={`transition ${
-          active ? "text-white" : "text-zinc-400 hover:text-white"
-        }`}
-      >
-        {children}
-      </span>
-
-      <motion.div
-        layoutId="navbar-active"
-        className={`
-          absolute
-          left-0
-          right-0
-          -bottom-1
-          h-[2px]
-          rounded-full
-          bg-purple-500
-          ${active ? "block" : "hidden"}
-        `}
-      />
+    <Link
+      href={href}
+      className={`relative py-1.5 text-[13.5px] font-medium transition-colors duration-200 ${
+        active ? "text-paper" : "text-mute hover:text-paper"
+      }`}
+    >
+      {children}
+      {active && (
+        <span className="absolute inset-x-0 -bottom-0.5 h-px bg-violet-bright" />
+      )}
     </Link>
   );
 }

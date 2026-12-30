@@ -1,28 +1,23 @@
-import Navbar from "@/components/layout/Navbar";
 import Hero from "@/components/sections/Hero";
-import About from "@/components/sections/About";
-import Services from "@/components/sections/Services";
-import WhyChoose from "@/components/sections/WhyChoose";
+import Philosophy from "@/components/sections/Philosophy";
+import WhatWeDo from "@/components/sections/WhatWeDo";
+import Intelligence from "@/components/sections/Intelligence";
+import WorkPreview from "@/components/sections/WorkPreview";
 import Process from "@/components/sections/Process";
+import EnterpriseVision from "@/components/sections/EnterpriseVision";
 import CTA from "@/components/sections/CTA";
 
 export default function Home() {
   return (
-    <>
-      <Navbar />
-      <main>
-        <Hero />
-
-        <Services />
-
-        <WhyChoose />
-
-        <Process />
-
-        <About />
-
-        <CTA />
-      </main>
-    </>
+    <main>
+      <Hero />
+      <Philosophy />
+      <WhatWeDo />
+      <Intelligence />
+      <WorkPreview />
+      <Process />
+      <EnterpriseVision />
+      <CTA />
+    </main>
   );
 }
