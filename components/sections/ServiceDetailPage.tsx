@@ -14,6 +14,7 @@ interface ServiceDetailProps {
   benefits: string[];
   deliverablesTitle: string;
   deliverables: { title: string; description: string }[];
+  relatedLinks?: { label: string; href: string }[];
   faqs: { q: string; a: string }[];
   enquiryService: string;
 }
@@ -29,6 +30,7 @@ export default function ServiceDetailPage({
   benefits,
   deliverablesTitle,
   deliverables,
+  relatedLinks,
   faqs,
   enquiryService,
 }: ServiceDetailProps) {
@@ -149,6 +151,23 @@ export default function ServiceDetailPage({
               </div>
             ))}
           </div>
+
+          {relatedLinks && relatedLinks.length > 0 && (
+            <div className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/[0.07] pt-6 text-xs">
+              <span className="font-mono uppercase tracking-[0.14em] text-mute2">
+                Related Capabilities:
+              </span>
+              {relatedLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="text-mute underline underline-offset-4 transition hover:text-paper"
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 

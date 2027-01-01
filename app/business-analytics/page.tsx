@@ -1,12 +1,19 @@
 import type { Metadata } from "next";
+import { createPageMetadata } from "@/lib/seo";
 import ServiceDetailPage from "@/components/sections/ServiceDetailPage";
 
-export const metadata: Metadata = {
-  title: "Data & Business Analytics",
+export const metadata: Metadata = createPageMetadata({
+  title: "Business Intelligence & Data Analytics Solutions",
   description:
-    "Business intelligence dashboards, structured reporting, and practical analytics to turn raw business records into clearer operational decisions.",
-  alternates: { canonical: "/business-analytics" },
-};
+    "Practical business intelligence solutions, operational dashboards, and structured reporting by BIZENIX—turning raw business records into clear decisions for companies in Gujarat, India, and worldwide.",
+  path: "/business-analytics",
+  keywords: [
+    "business intelligence solutions",
+    "operational dashboards",
+    "data analytics for businesses India",
+    "Power BI dashboards Gujarat",
+  ],
+});
 
 export default function BusinessAnalyticsPage() {
   return (
@@ -59,6 +66,11 @@ export default function BusinessAnalyticsPage() {
           description:
             "Structured exploratory analysis for operational challenges or new initiatives.",
         },
+      ]}
+      relatedLinks={[
+        { label: "AI & Workflow Automation", href: "/ai-automation" },
+        { label: "Business Website Development", href: "/web-development" },
+        { label: "Automation Strategy", href: "/growth-strategy" },
       ]}
       faqs={[
         {

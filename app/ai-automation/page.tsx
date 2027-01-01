@@ -1,12 +1,21 @@
 import type { Metadata } from "next";
+import { createPageMetadata } from "@/lib/seo";
 import ServiceDetailPage from "@/components/sections/ServiceDetailPage";
 
-export const metadata: Metadata = {
-  title: "AI & Workflow Automation",
+export const metadata: Metadata = createPageMetadata({
+  title: "AI Automation, Chatbots & Workflow Automation",
   description:
-    "AI-powered chatbots, AI agents, workflow automation, and business process automation by BIZENIX. AI Chatbots from ₹3,000–₹7,000 and Workflow Automation from ₹5,000–₹12,000.",
-  alternates: { canonical: "/ai-automation" },
-};
+    "Practical AI automation for businesses, AI chatbots, AI agents, workflow automation, and business process automation from BIZENIX. Serving Vadodara, Gujarat, India, and worldwide. Chatbots ₹3,000–₹7,000; automation ₹5,000–₹12,000.",
+  path: "/ai-automation",
+  keywords: [
+    "AI automation for businesses",
+    "AI chatbots for businesses",
+    "business process automation",
+    "workflow automation",
+    "business automation in Vadodara",
+    "AI automation services in Gujarat",
+  ],
+});
 
 export default function AIAutomationPage() {
   return (
@@ -24,6 +33,7 @@ export default function AIAutomationPage() {
       whyBody={[
         "Small and growing businesses lose hours every week to the same repetitive steps—answering identical enquiries, copying form entries into spreadsheets, sending reminders, and updating trackers.",
         "BIZENIX focuses on practical AI and automation that fit directly into the tools you already use, saving real time without forcing unnecessary complexity onto your team.",
+        "From our base in Vadodara, we deliver business automation and AI services across Gujarat, India, and international teams.",
       ]}
       benefits={[
         "Instant, consistent responses to common customer questions",
@@ -64,6 +74,11 @@ export default function AIAutomationPage() {
           description:
             "Custom internal helpers built to simplify specific recurring tasks inside your company.",
         },
+      ]}
+      relatedLinks={[
+        { label: "Business Website Development", href: "/web-development" },
+        { label: "Business Intelligence & Analytics", href: "/business-analytics" },
+        { label: "Automation Strategy", href: "/growth-strategy" },
       ]}
       faqs={[
         {

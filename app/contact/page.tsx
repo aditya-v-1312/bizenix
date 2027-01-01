@@ -2,15 +2,21 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
 import { Mail, MapPin, Clock, ArrowUpRight } from "lucide-react";
+import { createPageMetadata } from "@/lib/seo";
 import ContactForm from "@/components/contact/ContactForm";
 import { SITE } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Contact",
+export const metadata: Metadata = createPageMetadata({
+  title: "Contact BIZENIX — Start a Project",
   description:
-    "Start a project with BIZENIX. Reach out for website development, AI chatbots, workflow automation, or custom intelligent business systems.",
-  alternates: { canonical: "/contact" },
-};
+    "Get in touch with BIZENIX in Vadodara, Gujarat to discuss business website development, AI chatbots, workflow automation, or custom web applications. Serving Ahmedabad, Surat, India, and worldwide.",
+  path: "/contact",
+  keywords: [
+    "contact BIZENIX",
+    "website development Vadodara enquiry",
+    "AI automation consultation Gujarat",
+  ],
+});
 
 export default function ContactPage() {
   return (
@@ -50,7 +56,7 @@ export default function ContactPage() {
                 <div>
                   <p className="font-medium text-paper">Location</p>
                   <p className="mt-0.5 text-mute">{SITE.location}</p>
-                  <p className="text-xs text-mute2">{SITE.availability}</p>
+                  <p className="text-xs text-mute2">{SITE.serviceArea}</p>
                 </div>
               </div>
 

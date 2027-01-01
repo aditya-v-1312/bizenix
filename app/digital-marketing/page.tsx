@@ -1,12 +1,18 @@
 import type { Metadata } from "next";
+import { createPageMetadata } from "@/lib/seo";
 import ServiceDetailPage from "@/components/sections/ServiceDetailPage";
 
-export const metadata: Metadata = {
-  title: "Digital Marketing",
+export const metadata: Metadata = createPageMetadata({
+  title: "Technical SEO & Digital Acquisition Foundations",
   description:
-    "Focused search visibility, SEO foundations, and practical digital acquisition aligned with your website and automation stack.",
-  alternates: { canonical: "/digital-marketing" },
-};
+    "Search visibility, technical SEO architecture, conversion-focused landing pages, and connected enquiry automation aligned with your business website and systems.",
+  path: "/digital-marketing",
+  keywords: [
+    "technical SEO foundations",
+    "landing page architecture",
+    "digital acquisition systems India",
+  ],
+});
 
 export default function DigitalMarketingPage() {
   return (
@@ -58,6 +64,11 @@ export default function DigitalMarketingPage() {
           description:
             "Focused digital channel recommendations suited to your stage and budget.",
         },
+      ]}
+      relatedLinks={[
+        { label: "Business Website Development", href: "/web-development" },
+        { label: "AI & Workflow Automation", href: "/ai-automation" },
+        { label: "Brand Identity", href: "/branding" },
       ]}
       faqs={[
         {

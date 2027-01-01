@@ -1,12 +1,18 @@
 import type { Metadata } from "next";
+import { createPageMetadata } from "@/lib/seo";
 import ServiceDetailPage from "@/components/sections/ServiceDetailPage";
 
-export const metadata: Metadata = {
-  title: "Growth Strategy",
+export const metadata: Metadata = createPageMetadata({
+  title: "Digital & Business Automation Strategy",
   description:
-    "Practical digital and operational strategy helping businesses prioritize websites, automation, and AI adoption step by step.",
-  alternates: { canonical: "/growth-strategy" },
-};
+    "Phased digital roadmaps and automation opportunity mapping helping founders and business owners prioritize websites, AI adoption, and workflow improvements in the right order.",
+  path: "/growth-strategy",
+  keywords: [
+    "digital transformation roadmap",
+    "business automation strategy",
+    "AI adoption consulting India",
+  ],
+});
 
 export default function GrowthStrategyPage() {
   return (
@@ -58,6 +64,11 @@ export default function GrowthStrategyPage() {
           description:
             "Periodic reviews as your business adds services, team members, or new workflows.",
         },
+      ]}
+      relatedLinks={[
+        { label: "AI & Workflow Automation", href: "/ai-automation" },
+        { label: "Business Intelligence & Analytics", href: "/business-analytics" },
+        { label: "All Services & Pricing", href: "/services" },
       ]}
       faqs={[
         {

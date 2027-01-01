@@ -1,12 +1,18 @@
 import type { Metadata } from "next";
+import { createPageMetadata } from "@/lib/seo";
 import ServiceDetailPage from "@/components/sections/ServiceDetailPage";
 
-export const metadata: Metadata = {
-  title: "Brand Identity",
+export const metadata: Metadata = createPageMetadata({
+  title: "Brand Identity & Digital Positioning Systems",
   description:
-    "Modern brand identity, positioning, visual systems, and UI direction tailored to growing technology and service businesses.",
-  alternates: { canonical: "/branding" },
-};
+    "Modern brand identity, positioning, UI design direction, and consistent visual systems for technology companies and growing businesses—part of BIZENIX Digital.",
+  path: "/branding",
+  keywords: [
+    "brand identity systems",
+    "digital brand positioning",
+    "UI design direction India",
+  ],
+});
 
 export default function BrandingPage() {
   return (
@@ -58,6 +64,11 @@ export default function BrandingPage() {
           description:
             "Open Graph previews, social templates, and consistent presentation assets.",
         },
+      ]}
+      relatedLinks={[
+        { label: "Business Website Development", href: "/web-development" },
+        { label: "Technical SEO Foundations", href: "/digital-marketing" },
+        { label: "Selected Work", href: "/portfolio" },
       ]}
       faqs={[
         {

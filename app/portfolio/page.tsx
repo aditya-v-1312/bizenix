@@ -1,15 +1,22 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { ArrowUpRight, Github } from "lucide-react";
+import { createPageMetadata } from "@/lib/seo";
 import { SELECTED_WORK, type WorkItem } from "@/lib/site";
 import CTA from "@/components/sections/CTA";
 
-export const metadata: Metadata = {
-  title: "Selected Work",
+export const metadata: Metadata = createPageMetadata({
+  title: "Selected Work & Portfolio",
   description:
-    "Explore BIZENIX's curated collection of real client websites, personal portfolios, and internal platform builds—complete with live deployment links and repositories.",
-  alternates: { canonical: "/portfolio" },
-};
+    "Explore BIZENIX's curated collection of real client websites, personal portfolio builds, and internal technology platforms—each paired with its live website and source repository.",
+  path: "/portfolio",
+  keywords: [
+    "BIZENIX portfolio",
+    "business website examples India",
+    "travel website development",
+    "custom web development projects",
+  ],
+});
 
 function badgeStyle(relationship: WorkItem["relationship"]): string {
   switch (relationship) {

@@ -1,12 +1,21 @@
 import type { Metadata } from "next";
+import { createPageMetadata } from "@/lib/seo";
 import ServiceDetailPage from "@/components/sections/ServiceDetailPage";
 
-export const metadata: Metadata = {
-  title: "Web Development",
+export const metadata: Metadata = createPageMetadata({
+  title: "Business Website Development & Custom Web Apps",
   description:
-    "Business websites, e-commerce sites, landing pages, and custom web applications built by BIZENIX. Initial range ₹5,000–₹10,000.",
-  alternates: { canonical: "/web-development" },
-};
+    "Business website development, e-commerce sites, landing pages, and custom web applications by BIZENIX. Based in Vadodara, Gujarat, serving Ahmedabad, Surat, India, and worldwide. Starting range ₹5,000–₹10,000.",
+  path: "/web-development",
+  keywords: [
+    "business website development",
+    "website development India",
+    "website development in Vadodara",
+    "website development in Ahmedabad",
+    "website development in Surat",
+    "custom web applications",
+  ],
+});
 
 export default function WebDevelopmentPage() {
   return (
@@ -24,6 +33,7 @@ export default function WebDevelopmentPage() {
       whyBody={[
         "For most businesses, your website is the first place customers evaluate whether to trust you. A slow, dated, or unclear experience loses enquiries before a conversation ever starts.",
         "We engineer clean, dependable websites built with modern frameworks—structured so they can later connect to AI assistants, automated lead routing, and analytics without starting over.",
+        "Based in Vadodara, Gujarat, BIZENIX works remotely on website development for businesses in Ahmedabad, Surat, across India, and worldwide.",
       ]}
       benefits={[
         "Fully responsive across desktop, tablet, and mobile screens",
@@ -64,6 +74,12 @@ export default function WebDevelopmentPage() {
           description:
             "Email workflows, API connections, form routing, and embedded AI customer assistants.",
         },
+      ]}
+      relatedLinks={[
+        { label: "AI & Workflow Automation", href: "/ai-automation" },
+        { label: "Brand Identity", href: "/branding" },
+        { label: "Technical SEO Foundations", href: "/digital-marketing" },
+        { label: "Selected Work", href: "/portfolio" },
       ]}
       faqs={[
         {

@@ -3,6 +3,7 @@ import SmoothScroll from "@/components/layout/SmoothScroll";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { SITE } from "@/lib/site";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 import "./globals.css";
 
 export const viewport: Viewport = {
@@ -20,15 +21,18 @@ export const metadata: Metadata = {
   description: SITE.description,
   keywords: [
     "BIZENIX",
-    "intelligent business technology",
-    "web development India",
-    "AI chatbots for business",
-    "workflow automation",
+    "intelligent business technology company",
+    "business website development",
+    "website development India",
+    "website development in Vadodara",
+    "AI automation for businesses",
+    "AI chatbots for businesses",
     "business process automation",
+    "workflow automation",
     "custom web applications",
-    "AI agents",
-    "business intelligence",
-    "digital infrastructure",
+    "business intelligence solutions",
+    "business automation in Vadodara",
+    "AI automation services in Gujarat",
   ],
   authors: [{ name: SITE.name, url: SITE.url }],
   creator: SITE.founder.name,
@@ -37,14 +41,16 @@ export const metadata: Metadata = {
     type: "website",
     url: SITE.url,
     title: `${SITE.name} — ${SITE.tagline}`,
-    description: `${SITE.descriptor} ${SITE.philosophy}`,
+    description: `${SITE.descriptor} ${SITE.description}`,
     siteName: SITE.name,
     locale: "en_IN",
+    images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: `${SITE.name} — ${SITE.tagline}`,
-    description: `${SITE.descriptor} ${SITE.philosophy}`,
+    description: `${SITE.descriptor} ${SITE.description}`,
+    images: [DEFAULT_OG_IMAGE.url],
   },
   alternates: {
     canonical: "/",
@@ -73,10 +79,18 @@ const structuredData = {
       email: SITE.email,
       slogan: SITE.tagline,
       description: SITE.description,
+      logo: {
+        "@type": "ImageObject",
+        "@id": `${SITE.url}/#logo`,
+        url: `${SITE.url}/logo.png`,
+        contentUrl: `${SITE.url}/logo.png`,
+        width: 678,
+        height: 516,
+        caption: SITE.name,
+      },
+      sameAs: [SITE.instagram],
       founder: {
-        "@type": "Person",
-        name: SITE.founder.name,
-        sameAs: [SITE.founder.linkedin],
+        "@id": `${SITE.url}/#founder`,
       },
       address: {
         "@type": "PostalAddress",
@@ -84,7 +98,29 @@ const structuredData = {
         addressRegion: "Gujarat",
         addressCountry: "IN",
       },
-      areaServed: ["IN", "Worldwide"],
+      areaServed: [
+        { "@type": "City", name: "Vadodara" },
+        { "@type": "State", name: "Gujarat" },
+        { "@type": "Country", name: "India" },
+        "Worldwide",
+      ],
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "sales",
+        email: SITE.email,
+        areaServed: ["IN", "Worldwide"],
+      },
+    },
+    {
+      "@type": "Person",
+      "@id": `${SITE.url}/#founder`,
+      name: SITE.founder.name,
+      jobTitle: SITE.founder.role,
+      url: SITE.founder.portfolio,
+      worksFor: {
+        "@id": `${SITE.url}/#organization`,
+      },
+      sameAs: [SITE.founder.linkedin, SITE.founder.portfolio],
     },
     {
       "@type": "WebSite",
@@ -92,6 +128,7 @@ const structuredData = {
       url: SITE.url,
       name: SITE.name,
       description: SITE.description,
+      inLanguage: "en",
       publisher: {
         "@id": `${SITE.url}/#organization`,
       },

@@ -2,15 +2,21 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Linkedin } from "lucide-react";
+import { createPageMetadata } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 import CTA from "@/components/sections/CTA";
 
-export const metadata: Metadata = {
-  title: "Founder",
+export const metadata: Metadata = createPageMetadata({
+  title: "Founder — Aditya Chandiramani",
   description:
-    "Meet Aditya Chandiramani, founder of BIZENIX—building digital infrastructure, practical AI systems, and automation for modern businesses.",
-  alternates: { canonical: "/founder" },
-};
+    "Meet Aditya Chandiramani, founder of BIZENIX in Vadodara, Gujarat—building digital infrastructure, practical AI systems, and business automation for companies in India and worldwide.",
+  path: "/founder",
+  keywords: [
+    "Aditya Chandiramani",
+    "BIZENIX founder",
+    "intelligent business technology Vadodara",
+  ],
+});
 
 const TIMELINE = [
   {

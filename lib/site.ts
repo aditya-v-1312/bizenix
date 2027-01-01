@@ -6,15 +6,18 @@ export const SITE = {
   philosophy:
     "Businesses shouldn't just operate digitally. They should operate intelligently.",
   description:
-    "BIZENIX is an intelligent business technology company helping startups, SMBs, and growing enterprises build digital infrastructure, adopt practical AI systems, and automate operations.",
+    "BIZENIX is an Intelligent Business Technology Company helping businesses build digital infrastructure, implement practical artificial intelligence and automate business operations.",
   email: "adityadevbuilds@gmail.com",
   location: "Vadodara, Gujarat, India",
-  availability: "Working with clients in India & worldwide",
+  serviceArea:
+    "Based in Vadodara, Gujarat — serving businesses across Ahmedabad, Surat, India, and worldwide.",
+  availability: "Serving clients across India & worldwide",
+  instagram: "https://www.instagram.com/bizenix.in/",
   founder: {
     name: "Aditya Chandiramani",
     role: "Founder",
-    linkedin: "https://linkedin.com/in/adityachandiramani",
-    portfolio: "https://adityachandiramani.vercel.app/",
+    linkedin: "https://www.linkedin.com/in/adityachandiramani/",
+    portfolio: "https://www.adityachandiramani.in/",
   },
 } as const;
 
@@ -276,7 +279,7 @@ export const SELECTED_WORK: WorkItem[] = [
       "Validated Resend API enquiry pipeline and structured SEO metadata",
     ],
     stack: ["Next.js 15", "TypeScript", "Tailwind CSS", "Resend API"],
-    liveUrl: "https://bizenix.vercel.app/",
+    liveUrl: "https://bizenix.adityachandiramani.in",
     repoUrl: "https://github.com/aditya-v-1312/bizenix",
     screenshot: "/projects/bizenix.jpg",
     screenshotAlt:
@@ -295,7 +298,7 @@ export const SELECTED_WORK: WorkItem[] = [
       "Education, experience timeline, project showcase, and resume access",
     ],
     stack: ["Next.js 16", "React 19", "next-intl", "react-globe.gl"],
-    liveUrl: "https://adityachandiramani.vercel.app/",
+    liveUrl: "https://www.adityachandiramani.in/",
     repoUrl: "https://github.com/aditya-v-1312/ADITYA",
     screenshot: "/projects/aditya.jpg",
     screenshotAlt:

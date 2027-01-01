@@ -116,6 +116,17 @@ export default function Footer() {
               </p>
               <p>{SITE.location}</p>
               <p className="text-mute2">{SITE.availability}</p>
+              <p>
+                <a
+                  href={SITE.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-mute transition hover:text-paper"
+                >
+                  Instagram
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              </p>
               <div className="pt-2">
                 <Link
                   href="/contact"

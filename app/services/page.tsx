@@ -1,15 +1,23 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
+import { createPageMetadata } from "@/lib/seo";
 import { BIZENIX_STAGES, INITIAL_PRICING, PROCESS_STEPS } from "@/lib/site";
 import CTA from "@/components/sections/CTA";
 
-export const metadata: Metadata = {
-  title: "Services & Pricing",
+export const metadata: Metadata = createPageMetadata({
+  title: "Services & Pricing — Web, AI & Workflow Automation",
   description:
-    "Explore BIZENIX services across Digital Development, AI & Intelligent Systems, and Business Automation—with transparent initial pricing ranges.",
-  alternates: { canonical: "/services" },
-};
+    "Explore BIZENIX services across business website development, custom web applications, AI chatbots, workflow automation, and business intelligence—serving Vadodara, Ahmedabad, Surat, India, and worldwide with transparent starting ranges.",
+  path: "/services",
+  keywords: [
+    "business website development",
+    "AI automation for businesses",
+    "workflow automation",
+    "custom web applications",
+    "website development in Vadodara",
+  ],
+});
 
 const ALL_SERVICES = [
   {
