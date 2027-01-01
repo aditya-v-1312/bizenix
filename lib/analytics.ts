@@ -1,4 +1,4 @@
-export const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID?.trim() || "GTM-5KLXQD24";
+export const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID?.trim() || "GTM-56SZLM7L";
 export const GA_MEASUREMENT_ID =
   process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim() || "";
 
