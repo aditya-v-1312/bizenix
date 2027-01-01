@@ -31,9 +31,14 @@ export default function WebDevelopmentPage() {
       }}
       whyTitle="More than an online brochure."
       whyBody={[
-        "For most businesses, your website is the first place customers evaluate whether to trust you. A slow, dated, or unclear experience loses enquiries before a conversation ever starts.",
-        "We engineer clean, dependable websites built with modern frameworks—structured so they can later connect to AI assistants, automated lead routing, and analytics without starting over.",
+        "When prospective customers find you on Google, your website is often the only chance to earn their trust. A slow, dated, or confusing site sends qualified leads straight to a competitor before they ever reach out.",
+        "We engineer clean, dependable websites built with modern frameworks—structured around clear messaging, friction-free enquiry forms, and clean foundations ready to connect with AI assistants, CRM routing, and analytics.",
         "Based in Vadodara, Gujarat, BIZENIX works remotely on website development for businesses in Ahmedabad, Surat, across India, and worldwide.",
+      ]}
+      whoFor={[
+        "Local and regional service businesses looking to turn Google searches into enquiries",
+        "Startups and founders launching a credible first website or product landing page",
+        "Growing companies replacing an outdated, slow, or mobile-unfriendly site",
       ]}
       benefits={[
         "Fully responsive across desktop, tablet, and mobile screens",
@@ -74,6 +79,11 @@ export default function WebDevelopmentPage() {
           description:
             "Email workflows, API connections, form routing, and embedded AI customer assistants.",
         },
+      ]}
+      relatedProjectIds={[
+        "darsh-dream-tours",
+        "bluegreen-tours-and-travels",
+        "aditya",
       ]}
       relatedLinks={[
         { label: "AI & Workflow Automation", href: "/ai-automation" },

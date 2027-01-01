@@ -1,10 +1,18 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
-import { Mail, MapPin, Clock, ArrowUpRight } from "lucide-react";
+import {
+  Mail,
+  MapPin,
+  Clock,
+  ArrowUpRight,
+  MessageCircle,
+} from "lucide-react";
 import { createPageMetadata } from "@/lib/seo";
 import ContactForm from "@/components/contact/ContactForm";
-import { SITE } from "@/lib/site";
+import CopyEmailButton from "@/components/contact/CopyEmailButton";
+import { TrackedAnchor } from "@/components/ui/TrackedLink";
+import { SITE, getWhatsAppUrl } from "@/lib/site";
 
 export const metadata: Metadata = createPageMetadata({
   title: "Contact BIZENIX — Start a Project",
@@ -19,6 +27,8 @@ export const metadata: Metadata = createPageMetadata({
 });
 
 export default function ContactPage() {
+  const whatsAppUrl = getWhatsAppUrl();
+
   return (
     <main className="bg-ink text-paper pt-32 pb-24 md:pt-40 md:pb-32">
       <div className="mx-auto max-w-7xl px-6">
@@ -39,20 +49,52 @@ export default function ContactPage() {
 
             <div className="mt-10 space-y-5 border-t border-white/[0.08] pt-8 text-sm">
               <div className="flex items-start gap-3.5">
-                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-violet-bright" aria-hidden="true" />
+                <Mail
+                  className="mt-0.5 h-4 w-4 shrink-0 text-violet-bright"
+                  aria-hidden="true"
+                />
                 <div>
                   <p className="font-medium text-paper">Email</p>
-                  <a
+                  <TrackedAnchor
                     href={`mailto:${SITE.email}`}
-                    className="mt-0.5 block text-mute transition hover:text-paper"
+                    eventName="email_click"
+                    eventParams={{ link_location: "contact_page_sidebar" }}
+                    className="mt-0.5 block break-all text-mute transition hover:text-paper"
                   >
                     {SITE.email}
-                  </a>
+                  </TrackedAnchor>
+                  <CopyEmailButton location="contact_page_sidebar" />
                 </div>
               </div>
 
+              {whatsAppUrl && (
+                <div className="flex items-start gap-3.5">
+                  <MessageCircle
+                    className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <p className="font-medium text-paper">WhatsApp</p>
+                    <TrackedAnchor
+                      href={whatsAppUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      eventName="whatsapp_click"
+                      eventParams={{ link_location: "contact_page_sidebar" }}
+                      className="mt-0.5 inline-flex items-center gap-1 text-emerald-300 transition hover:text-emerald-200"
+                    >
+                      Message on WhatsApp
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </TrackedAnchor>
+                  </div>
+                </div>
+              )}
+
               <div className="flex items-start gap-3.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-violet-bright" aria-hidden="true" />
+                <MapPin
+                  className="mt-0.5 h-4 w-4 shrink-0 text-violet-bright"
+                  aria-hidden="true"
+                />
                 <div>
                   <p className="font-medium text-paper">Location</p>
                   <p className="mt-0.5 text-mute">{SITE.location}</p>
@@ -61,10 +103,15 @@ export default function ContactPage() {
               </div>
 
               <div className="flex items-start gap-3.5">
-                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-violet-bright" aria-hidden="true" />
+                <Clock
+                  className="mt-0.5 h-4 w-4 shrink-0 text-violet-bright"
+                  aria-hidden="true"
+                />
                 <div>
                   <p className="font-medium text-paper">Response Time</p>
-                  <p className="mt-0.5 text-mute">Typically within 24 hours.</p>
+                  <p className="mt-0.5 text-mute">
+                    Typically within 24 hours.
+                  </p>
                 </div>
               </div>
             </div>
@@ -75,16 +122,37 @@ export default function ContactPage() {
               </p>
               <ul className="mt-3 space-y-2 text-sm">
                 <li className="flex items-center justify-between text-mute">
-                  <span>Website Development</span>
-                  <span className="font-medium text-paper tabular-nums">₹5,000–₹10,000</span>
+                  <Link
+                    href="/contact?service=Website%20Development"
+                    className="transition hover:text-paper"
+                  >
+                    Website Development
+                  </Link>
+                  <span className="font-medium text-paper tabular-nums">
+                    ₹5,000–₹10,000
+                  </span>
                 </li>
                 <li className="flex items-center justify-between text-mute">
-                  <span>AI Chatbots</span>
-                  <span className="font-medium text-paper tabular-nums">₹3,000–₹7,000</span>
+                  <Link
+                    href="/contact?service=AI%20Chatbots"
+                    className="transition hover:text-paper"
+                  >
+                    AI Chatbots
+                  </Link>
+                  <span className="font-medium text-paper tabular-nums">
+                    ₹3,000–₹7,000
+                  </span>
                 </li>
                 <li className="flex items-center justify-between text-mute">
-                  <span>Workflow Automation</span>
-                  <span className="font-medium text-paper tabular-nums">₹5,000–₹12,000</span>
+                  <Link
+                    href="/contact?service=Workflow%20Automation"
+                    className="transition hover:text-paper"
+                  >
+                    Workflow Automation
+                  </Link>
+                  <span className="font-medium text-paper tabular-nums">
+                    ₹5,000–₹12,000
+                  </span>
                 </li>
               </ul>
               <Link

@@ -24,8 +24,13 @@ export default function BusinessAnalyticsPage() {
       subtitle="We turn scattered spreadsheets, logs, and operational records into structured dashboards and straightforward reports built for everyday decision-making."
       whyTitle="Stop guessing from disconnected spreadsheets."
       whyBody={[
-        "Most businesses already collect useful operational data—enquiries, orders, turnaround times, and customer touchpoints—but it sits spread across multiple files and platforms.",
-        "By organizing your data into clean structures and readable visual views, we help business owners spot bottlenecks faster and review performance without manual weekly spreadsheet work.",
+        "Most businesses already collect valuable operational data—enquiries, sales orders, turnaround times, and customer touchpoints—but it stays scattered across spreadsheets, inboxes, and separate apps, making weekly reviews slow and unreliable.",
+        "We organize your existing records into clean data structures and straightforward dashboards so you can spot bottlenecks, track what drives enquiries, and make decisions in minutes instead of manually reconciling files.",
+      ]}
+      whoFor={[
+        "Founders and managers relying on manual Excel or Google Sheets reports each week",
+        "Operations and logistics teams tracking orders, inventory, or turnaround metrics",
+        "Businesses wanting clear visibility into lead sources and conversion drop-offs",
       ]}
       benefits={[
         "Centralized view of key operational and sales metrics",
@@ -67,6 +72,7 @@ export default function BusinessAnalyticsPage() {
             "Structured exploratory analysis for operational challenges or new initiatives.",
         },
       ]}
+      relatedProjectIds={["bizenix", "aditya"]}
       relatedLinks={[
         { label: "AI & Workflow Automation", href: "/ai-automation" },
         { label: "Business Website Development", href: "/web-development" },

@@ -31,9 +31,14 @@ export default function AIAutomationPage() {
       }}
       whyTitle="Practical automation, zero hype."
       whyBody={[
-        "Small and growing businesses lose hours every week to the same repetitive steps—answering identical enquiries, copying form entries into spreadsheets, sending reminders, and updating trackers.",
-        "BIZENIX focuses on practical AI and automation that fit directly into the tools you already use, saving real time without forcing unnecessary complexity onto your team.",
+        "Small and growing businesses lose hours every week to the same repetitive steps—answering identical enquiries late at night, copying form entries into spreadsheets, sending manual reminders, and updating trackers.",
+        "BIZENIX focuses on practical AI chatbots and workflow automations that plug directly into the tools you already use, capturing every enquiry quickly and cutting manual handoffs without adding complexity for your team.",
         "From our base in Vadodara, we deliver business automation and AI services across Gujarat, India, and international teams.",
+      ]}
+      whoFor={[
+        "Service businesses losing leads because enquiries aren't answered quickly enough",
+        "Small teams manually copying form submissions, emails, or orders across tools",
+        "Operations owners wanting reliable reminders, lead routing, and FAQ support without hiring extra admin staff",
       ]}
       benefits={[
         "Instant, consistent responses to common customer questions",
@@ -75,6 +80,15 @@ export default function AIAutomationPage() {
             "Custom internal helpers built to simplify specific recurring tasks inside your company.",
         },
       ]}
+      relatedProjectIds={[
+        "bizenix",
+        "darsh-dream-tours",
+        "bluegreen-tours-and-travels",
+      ]}
+      secondaryEnquiry={{
+        label: "Enquire About Workflow Automation",
+        service: "Workflow Automation",
+      }}
       relatedLinks={[
         { label: "Business Website Development", href: "/web-development" },
         { label: "Business Intelligence & Analytics", href: "/business-analytics" },

@@ -8,6 +8,7 @@ export const SITE = {
   description:
     "BIZENIX is an Intelligent Business Technology Company helping businesses build digital infrastructure, implement practical artificial intelligence and automate business operations.",
   email: "adityadevbuilds@gmail.com",
+  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/\D/g, "") || "",
   location: "Vadodara, Gujarat, India",
   serviceArea:
     "Based in Vadodara, Gujarat — serving businesses across Ahmedabad, Surat, India, and worldwide.",
@@ -223,8 +224,17 @@ export type WorkItem = {
   repoUrl: string;
   screenshot: string;
   screenshotAlt: string;
+  relatedServices: { label: string; href: string }[];
   featured?: boolean;
 };
+
+export function getWhatsAppUrl(message?: string): string | null {
+  if (!SITE.whatsappNumber) return null;
+  const text = encodeURIComponent(
+    message || "Hi BIZENIX, I'd like to discuss a project."
+  );
+  return `https://wa.me/${SITE.whatsappNumber}?text=${text}`;
+}
 
 export const SELECTED_WORK: WorkItem[] = [
   {
@@ -245,6 +255,10 @@ export const SELECTED_WORK: WorkItem[] = [
     screenshot: "/projects/darsh-dream-tours.jpg",
     screenshotAlt:
       "Darsh Dream Tours homepage showing curated travel hero, navigation, and travel concierge widget",
+    relatedServices: [
+      { label: "Web Development", href: "/web-development" },
+      { label: "AI & Workflow Automation", href: "/ai-automation" },
+    ],
     featured: true,
   },
   {
@@ -265,6 +279,10 @@ export const SELECTED_WORK: WorkItem[] = [
     screenshot: "/projects/bluegreen-tours.jpg",
     screenshotAlt:
       "BlueGreen Tours and Travel homepage showing holiday planning hero, urgent hotel desk, and WhatsApp CTA",
+    relatedServices: [
+      { label: "Web Development", href: "/web-development" },
+      { label: "AI & Workflow Automation", href: "/ai-automation" },
+    ],
   },
   {
     id: "bizenix",
@@ -284,6 +302,11 @@ export const SELECTED_WORK: WorkItem[] = [
     screenshot: "/projects/bizenix.jpg",
     screenshotAlt:
       "BIZENIX official website homepage showing Intelligence for the Next Era of Business headline and three-stage strip",
+    relatedServices: [
+      { label: "Web Development", href: "/web-development" },
+      { label: "AI & Workflow Automation", href: "/ai-automation" },
+      { label: "Business Analytics", href: "/business-analytics" },
+    ],
   },
   {
     id: "aditya",
@@ -303,6 +326,10 @@ export const SELECTED_WORK: WorkItem[] = [
     screenshot: "/projects/aditya.jpg",
     screenshotAlt:
       "Aditya Chandiramani personal developer portfolio featuring bilingual toggle and interactive 3D globe",
+    relatedServices: [
+      { label: "Web Development", href: "/web-development" },
+      { label: "Business Analytics", href: "/business-analytics" },
+    ],
   },
   {
     id: "payal",
@@ -322,6 +349,7 @@ export const SELECTED_WORK: WorkItem[] = [
     screenshot: "/projects/payal.jpg",
     screenshotAlt:
       "Payal Mulchandani personal portfolio homepage showcasing digital marketing and web design services",
+    relatedServices: [{ label: "Web Development", href: "/web-development" }],
   },
   {
     id: "hansita",
@@ -341,5 +369,6 @@ export const SELECTED_WORK: WorkItem[] = [
     screenshot: "/projects/hansita.jpg",
     screenshotAlt:
       "Hansita Bundel personal portfolio homepage showcasing WordPress design and digital marketing work",
+    relatedServices: [{ label: "Web Development", href: "/web-development" }],
   },
 ];

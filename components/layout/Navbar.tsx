@@ -5,6 +5,7 @@ import { Menu } from "lucide-react";
 import Logo from "@/components/ui/Logo";
 import NavLink from "@/components/ui/NavLink";
 import CTAButton from "@/components/ui/CTAButton";
+import { TrackedLink } from "@/components/ui/TrackedLink";
 import MobileMenu from "./MobileMenu";
 
 export const NAV_LINKS = [
@@ -52,20 +53,38 @@ export default function Navbar() {
           </nav>
 
           <div className="hidden lg:flex items-center gap-3">
-            <CTAButton href="/contact" variant="compact">
+            <CTAButton
+              href="/contact"
+              variant="compact"
+              trackingLocation="navbar_desktop"
+            >
               Start a Project
             </CTAButton>
           </div>
 
-          <button
-            type="button"
-            onClick={() => setOpen(true)}
-            aria-label="Open navigation menu"
-            aria-expanded={open}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-paper transition hover:border-white/25 lg:hidden"
-          >
-            <Menu className="h-5 w-5" />
-          </button>
+          <div className="flex items-center gap-2.5 lg:hidden">
+            <TrackedLink
+              href="/contact"
+              eventName="cta_click"
+              eventParams={{
+                cta_label: "Enquire",
+                cta_location: "navbar_mobile",
+                destination: "/contact",
+              }}
+              className="inline-flex items-center justify-center rounded-full bg-paper px-3.5 py-2 text-xs font-medium text-ink transition hover:bg-zinc-200 whitespace-nowrap"
+            >
+              Enquire
+            </TrackedLink>
+            <button
+              type="button"
+              onClick={() => setOpen(true)}
+              aria-label="Open navigation menu"
+              aria-expanded={open}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-paper transition hover:border-white/25"
+            >
+              <Menu className="h-5 w-5" />
+            </button>
+          </div>
         </div>
       </header>
 

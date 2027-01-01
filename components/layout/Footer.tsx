@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { BrandMark } from "@/components/ui/Logo";
-import { SITE } from "@/lib/site";
+import { TrackedAnchor, TrackedLink } from "@/components/ui/TrackedLink";
+import { SITE, getWhatsAppUrl } from "@/lib/site";
 
 export default function Footer() {
   const year = new Date().getFullYear();
+  const whatsAppUrl = getWhatsAppUrl();
 
   return (
     <footer className="border-t border-white/[0.08] bg-ink">
@@ -107,13 +109,30 @@ export default function Footer() {
             </h3>
             <div className="mt-5 space-y-3 text-sm text-mute">
               <p>
-                <a
+                <TrackedAnchor
                   href={`mailto:${SITE.email}`}
+                  eventName="email_click"
+                  eventParams={{ link_location: "footer" }}
                   className="text-paper transition hover:text-violet-bright"
                 >
                   {SITE.email}
-                </a>
+                </TrackedAnchor>
               </p>
+              {whatsAppUrl && (
+                <p>
+                  <TrackedAnchor
+                    href={whatsAppUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    eventName="whatsapp_click"
+                    eventParams={{ link_location: "footer" }}
+                    className="inline-flex items-center gap-1 text-emerald-300 transition hover:text-emerald-200"
+                  >
+                    WhatsApp
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </TrackedAnchor>
+                </p>
+              )}
               <p>{SITE.location}</p>
               <p className="text-mute2">{SITE.availability}</p>
               <p>
@@ -128,13 +147,19 @@ export default function Footer() {
                 </a>
               </p>
               <div className="pt-2">
-                <Link
+                <TrackedLink
                   href="/contact"
+                  eventName="cta_click"
+                  eventParams={{
+                    cta_label: "Start a Project",
+                    cta_location: "footer",
+                    destination: "/contact",
+                  }}
                   className="inline-flex items-center gap-1.5 font-medium text-paper transition hover:text-violet-bright"
                 >
                   Start a Project
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
+                </TrackedLink>
               </div>
             </div>
           </div>

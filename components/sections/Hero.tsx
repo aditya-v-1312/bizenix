@@ -4,6 +4,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, ArrowDown } from "lucide-react";
 import { SITE } from "@/lib/site";
+import { trackEvent } from "@/lib/analytics";
 
 const STAGES_STRIP = [
   { num: "01", label: "BIZENIX Digital", status: "Available" },
@@ -68,6 +69,13 @@ export default function Hero() {
         >
           <Link
             href="/contact"
+            onClick={() =>
+              trackEvent("cta_click", {
+                cta_label: "Start a Project",
+                cta_location: "hero",
+                destination: "/contact",
+              })
+            }
             className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-paper px-7 py-3.5 text-sm font-medium text-ink transition hover:bg-zinc-200 sm:w-auto"
           >
             Start a Project

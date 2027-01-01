@@ -1,6 +1,9 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { trackEvent } from "@/lib/analytics";
 
 interface Props {
   href: string;
@@ -8,6 +11,7 @@ interface Props {
   variant?: "primary" | "secondary" | "compact";
   className?: string;
   showArrow?: boolean;
+  trackingLocation?: string;
 }
 
 export default function CTAButton({
@@ -16,6 +20,7 @@ export default function CTAButton({
   variant = "primary",
   className,
   showArrow = true,
+  trackingLocation,
 }: Props) {
   const variants = {
     primary:
@@ -29,6 +34,15 @@ export default function CTAButton({
   return (
     <Link
       href={href}
+      onClick={() => {
+        if (trackingLocation) {
+          trackEvent("cta_click", {
+            cta_label: typeof children === "string" ? children : "cta",
+            cta_location: trackingLocation,
+            destination: href,
+          });
+        }
+      }}
       className={cn(
         "group inline-flex items-center justify-center gap-2 rounded-full transition-all duration-200 whitespace-nowrap",
         variants[variant],

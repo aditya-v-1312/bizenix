@@ -17,10 +17,15 @@ export async function POST(req: Request) {
   try {
     const body = await req.json();
 
+    // Silently ignore basic automated spam submissions filling the hidden field
+    if (typeof body?.website === "string" && body.website.trim().length > 0) {
+      return NextResponse.json({ success: true });
+    }
+
     const name = typeof body?.name === "string" ? body.name.trim() : "";
     const email = typeof body?.email === "string" ? body.email.trim() : "";
-    const company = typeof body?.company === "string" ? body.company.trim() : "";
-    const service = typeof body?.service === "string" ? body.service.trim() : "";
+    const company = typeof body?.company === "string" ? body.company.trim().slice(0, 120) : "";
+    const service = typeof body?.service === "string" ? body.service.trim().slice(0, 120) : "";
     const message = typeof body?.message === "string" ? body.message.trim() : "";
 
     if (!name || name.length > 120) {

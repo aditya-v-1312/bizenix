@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowUpRight, Github } from "lucide-react";
 import { createPageMetadata } from "@/lib/seo";
 import { SELECTED_WORK, type WorkItem } from "@/lib/site";
@@ -147,6 +148,23 @@ export default function PortfolioPage() {
                       </span>
                     ))}
                   </div>
+
+                  {project.relatedServices.length > 0 && (
+                    <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs">
+                      <span className="font-mono uppercase tracking-[0.12em] text-mute2">
+                        Related:
+                      </span>
+                      {project.relatedServices.map((service) => (
+                        <Link
+                          key={service.href}
+                          href={service.href}
+                          className="text-violet-bright underline underline-offset-4 transition hover:text-paper"
+                        >
+                          {service.label}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
 
                   <div className="mt-8 flex flex-wrap items-center gap-4">
                     <a

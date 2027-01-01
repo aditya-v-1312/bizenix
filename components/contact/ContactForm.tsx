@@ -1,9 +1,16 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { useSearchParams } from "next/navigation";
-import { ArrowRight, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
-import { SITE } from "@/lib/site";
+import { useEffect, useRef, useState } from "react";
+import { usePathname, useSearchParams } from "next/navigation";
+import {
+  ArrowRight,
+  CheckCircle2,
+  AlertCircle,
+  Loader2,
+  MessageCircle,
+} from "lucide-react";
+import { SITE, getWhatsAppUrl } from "@/lib/site";
+import { trackEvent } from "@/lib/analytics";
 
 const SERVICE_OPTIONS = [
   "Website Development",
@@ -15,19 +22,35 @@ const SERVICE_OPTIONS = [
   "Custom Requirements",
 ];
 
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+type FieldErrors = {
+  name?: string;
+  email?: string;
+  message?: string;
+};
+
 export default function ContactForm() {
   const searchParams = useSearchParams();
+  const pathname = usePathname();
   const [form, setForm] = useState({
     name: "",
     email: "",
     company: "",
     service: "Website Development",
     message: "",
+    website: "",
   });
 
+  const [errors, setErrors] = useState<FieldErrors>({});
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
+  const submittedOnceRef = useRef(false);
+
+  const nameRef = useRef<HTMLInputElement>(null);
+  const emailRef = useRef<HTMLInputElement>(null);
+  const messageRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
     const requested = searchParams.get("service");
@@ -36,11 +59,62 @@ export default function ContactForm() {
     }
   }, [searchParams]);
 
+  function validate(): FieldErrors {
+    const next: FieldErrors = {};
+    const trimmedName = form.name.trim();
+    const trimmedEmail = form.email.trim();
+    const trimmedMessage = form.message.trim();
+
+    if (!trimmedName) {
+      next.name = "Please enter your name.";
+    } else if (trimmedName.length > 120) {
+      next.name = "Name must be 120 characters or fewer.";
+    }
+
+    if (!trimmedEmail || !EMAIL_REGEX.test(trimmedEmail)) {
+      next.email = "Please enter a valid email address.";
+    } else if (trimmedEmail.length > 180) {
+      next.email = "Email must be 180 characters or fewer.";
+    }
+
+    if (!trimmedMessage || trimmedMessage.length < 10) {
+      next.message =
+        "Please share a short summary of your project (at least 10 characters).";
+    } else if (trimmedMessage.length > 4000) {
+      next.message = "Message must be 4,000 characters or fewer.";
+    }
+
+    return next;
+  }
+
+  function clearFieldError(field: keyof FieldErrors) {
+    if (errors[field]) {
+      setErrors((prev) => ({ ...prev, [field]: undefined }));
+    }
+  }
+
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setLoading(true);
+    if (loading) return;
+
     setStatus("idle");
     setErrorMessage("");
+
+    const fieldErrors = validate();
+    if (Object.keys(fieldErrors).length > 0) {
+      setErrors(fieldErrors);
+      if (fieldErrors.name) nameRef.current?.focus();
+      else if (fieldErrors.email) emailRef.current?.focus();
+      else if (fieldErrors.message) messageRef.current?.focus();
+      return;
+    }
+
+    setErrors({});
+    setLoading(true);
+    submittedOnceRef.current = false;
+
+    const submittedService = form.service;
+    const hadCompany = Boolean(form.company.trim());
 
     try {
       const response = await fetch("/api/contact", {
@@ -60,13 +134,23 @@ export default function ContactForm() {
         );
       }
 
+      if (!submittedOnceRef.current) {
+        submittedOnceRef.current = true;
+        trackEvent("generate_lead", {
+          service_interest: submittedService,
+          has_company: hadCompany,
+          source_page: pathname || "/contact",
+        });
+      }
+
       setStatus("success");
       setForm({
         name: "",
         email: "",
         company: "",
-        service: "Website Development",
+        service: submittedService,
         message: "",
+        website: "",
       });
     } catch (error) {
       setStatus("error");
@@ -80,12 +164,31 @@ export default function ContactForm() {
     }
   }
 
+  const whatsAppUrl = getWhatsAppUrl(
+    `Hi BIZENIX, I'm interested in ${form.service}.`
+  );
+  const messageLength = form.message.trim().length;
+
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-2xl border border-white/[0.08] bg-surface p-7 sm:p-10"
+      className="rounded-2xl border border-white/[0.08] bg-surface p-6 sm:p-10"
       noValidate
     >
+      {/* Honeypot field for basic automated spam filtering */}
+      <div className="hidden" aria-hidden="true">
+        <label htmlFor="contact-website">Website</label>
+        <input
+          id="contact-website"
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={form.website}
+          onChange={(e) => setForm({ ...form, website: e.target.value })}
+        />
+      </div>
+
       <div className="grid gap-5">
         <div className="grid gap-5 sm:grid-cols-2">
           <div>
@@ -96,16 +199,34 @@ export default function ContactForm() {
               Your Name <span className="text-violet-bright">*</span>
             </label>
             <input
+              ref={nameRef}
               id="contact-name"
               name="name"
               type="text"
               required
+              maxLength={120}
               autoComplete="name"
               placeholder="Aarav Shah"
+              aria-invalid={Boolean(errors.name)}
+              aria-describedby={errors.name ? "contact-name-error" : undefined}
               value={form.name}
-              onChange={(e) => setForm({ ...form, name: e.target.value })}
-              className="w-full rounded-xl border border-white/10 bg-ink px-4 py-3 text-sm text-paper placeholder:text-mute2 outline-none transition focus:border-violet-bright"
+              onChange={(e) => {
+                setForm({ ...form, name: e.target.value });
+                clearFieldError("name");
+              }}
+              className={`w-full rounded-xl border bg-ink px-4 py-3 text-sm text-paper placeholder:text-mute2 outline-none transition focus:border-violet-bright ${
+                errors.name ? "border-red-500/60" : "border-white/10"
+              }`}
             />
+            {errors.name && (
+              <p
+                id="contact-name-error"
+                role="alert"
+                className="mt-1.5 text-xs text-red-300"
+              >
+                {errors.name}
+              </p>
+            )}
           </div>
 
           <div>
@@ -116,16 +237,35 @@ export default function ContactForm() {
               Email Address <span className="text-violet-bright">*</span>
             </label>
             <input
+              ref={emailRef}
               id="contact-email"
               name="email"
               type="email"
               required
+              maxLength={180}
               autoComplete="email"
+              inputMode="email"
               placeholder="you@company.com"
+              aria-invalid={Boolean(errors.email)}
+              aria-describedby={errors.email ? "contact-email-error" : undefined}
               value={form.email}
-              onChange={(e) => setForm({ ...form, email: e.target.value })}
-              className="w-full rounded-xl border border-white/10 bg-ink px-4 py-3 text-sm text-paper placeholder:text-mute2 outline-none transition focus:border-violet-bright"
+              onChange={(e) => {
+                setForm({ ...form, email: e.target.value });
+                clearFieldError("email");
+              }}
+              className={`w-full rounded-xl border bg-ink px-4 py-3 text-sm text-paper placeholder:text-mute2 outline-none transition focus:border-violet-bright ${
+                errors.email ? "border-red-500/60" : "border-white/10"
+              }`}
             />
+            {errors.email && (
+              <p
+                id="contact-email-error"
+                role="alert"
+                className="mt-1.5 text-xs text-red-300"
+              >
+                {errors.email}
+              </p>
+            )}
           </div>
         </div>
 
@@ -141,6 +281,7 @@ export default function ContactForm() {
               id="contact-company"
               name="company"
               type="text"
+              maxLength={120}
               autoComplete="organization"
               placeholder="Company name"
               value={form.company}
@@ -173,22 +314,54 @@ export default function ContactForm() {
         </div>
 
         <div>
-          <label
-            htmlFor="contact-message"
-            className="mb-2 block text-xs font-medium text-zinc-300"
-          >
-            Project Details <span className="text-violet-bright">*</span>
-          </label>
+          <div className="mb-2 flex items-center justify-between gap-2">
+            <label
+              htmlFor="contact-message"
+              className="block text-xs font-medium text-zinc-300"
+            >
+              Project Details <span className="text-violet-bright">*</span>
+            </label>
+            <span className="font-mono text-[10px] text-mute2 tabular-nums">
+              {messageLength < 10
+                ? `${Math.max(0, 10 - messageLength)} more chars min`
+                : `${messageLength}/4000`}
+            </span>
+          </div>
           <textarea
+            ref={messageRef}
             id="contact-message"
             name="message"
             rows={5}
             required
+            maxLength={4000}
             placeholder="Briefly describe your business, what you'd like to build or automate, and any target timeline..."
+            aria-invalid={Boolean(errors.message)}
+            aria-describedby={
+              errors.message ? "contact-message-error" : "contact-message-hint"
+            }
             value={form.message}
-            onChange={(e) => setForm({ ...form, message: e.target.value })}
-            className="w-full resize-none rounded-xl border border-white/10 bg-ink px-4 py-3 text-sm leading-relaxed text-paper placeholder:text-mute2 outline-none transition focus:border-violet-bright"
+            onChange={(e) => {
+              setForm({ ...form, message: e.target.value });
+              clearFieldError("message");
+            }}
+            className={`w-full resize-none rounded-xl border bg-ink px-4 py-3 text-sm leading-relaxed text-paper placeholder:text-mute2 outline-none transition focus:border-violet-bright ${
+              errors.message ? "border-red-500/60" : "border-white/10"
+            }`}
           />
+          {errors.message ? (
+            <p
+              id="contact-message-error"
+              role="alert"
+              className="mt-1.5 text-xs text-red-300"
+            >
+              {errors.message}
+            </p>
+          ) : (
+            <p id="contact-message-hint" className="mt-1.5 text-xs text-mute2">
+              No technical brief needed — a short description in plain language
+              is enough.
+            </p>
+          )}
         </div>
 
         <button
@@ -211,6 +384,24 @@ export default function ContactForm() {
             </>
           )}
         </button>
+
+        {whatsAppUrl && (
+          <a
+            href={whatsAppUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() =>
+              trackEvent("whatsapp_click", {
+                link_location: "contact_form",
+                service_interest: form.service,
+              })
+            }
+            className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-6 py-3 text-sm font-medium text-emerald-300 transition hover:bg-emerald-500/15"
+          >
+            <MessageCircle className="h-4 w-4" aria-hidden="true" />
+            Enquire on WhatsApp
+          </a>
+        )}
 
         <div aria-live="polite">
           {status === "success" && (
@@ -242,6 +433,17 @@ export default function ContactForm() {
                   Could not send your message
                 </p>
                 <p className="mt-1 text-zinc-300">{errorMessage}</p>
+                <a
+                  href={`mailto:${SITE.email}`}
+                  onClick={() =>
+                    trackEvent("email_click", {
+                      link_location: "contact_form_error_fallback",
+                    })
+                  }
+                  className="mt-2 inline-block text-xs font-medium text-paper underline underline-offset-4 transition hover:text-violet-bright"
+                >
+                  Email {SITE.email} directly
+                </a>
               </div>
             </div>
           )}

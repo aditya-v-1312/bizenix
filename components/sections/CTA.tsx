@@ -2,10 +2,28 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, Mail } from "lucide-react";
-import { SITE } from "@/lib/site";
+import { ArrowRight, Mail, MessageCircle } from "lucide-react";
+import { SITE, getWhatsAppUrl } from "@/lib/site";
+import { trackEvent } from "@/lib/analytics";
 
-export default function CTA() {
+interface CTAProps {
+  enquiryService?: string;
+  source?: string;
+}
+
+export default function CTA({
+  enquiryService,
+  source = "cta_section",
+}: CTAProps = {}) {
+  const contactHref = enquiryService
+    ? `/contact?service=${encodeURIComponent(enquiryService)}`
+    : "/contact";
+  const whatsAppUrl = getWhatsAppUrl(
+    enquiryService
+      ? `Hi BIZENIX, I'm interested in ${enquiryService}.`
+      : undefined
+  );
+
   return (
     <section
       id="contact-cta"
@@ -57,7 +75,15 @@ export default function CTA() {
           className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4"
         >
           <Link
-            href="/contact"
+            href={contactHref}
+            onClick={() =>
+              trackEvent("cta_click", {
+                cta_label: "Start a Project",
+                cta_location: source,
+                service_interest: enquiryService,
+                destination: contactHref,
+              })
+            }
             className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-paper px-8 py-3.5 text-sm font-medium text-ink transition hover:bg-zinc-200 sm:w-auto"
           >
             Start a Project
@@ -67,19 +93,49 @@ export default function CTA() {
             />
           </Link>
 
-          <a
-            href={`mailto:${SITE.email}`}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.02] px-8 py-3.5 text-sm font-medium text-paper transition hover:border-white/30 hover:bg-white/[0.06] sm:w-auto"
-          >
-            <Mail className="h-4 w-4 text-mute" aria-hidden="true" />
-            Get in Touch
-          </a>
+          {whatsAppUrl ? (
+            <a
+              href={whatsAppUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() =>
+                trackEvent("whatsapp_click", {
+                  link_location: source,
+                  service_interest: enquiryService,
+                })
+              }
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-8 py-3.5 text-sm font-medium text-emerald-300 transition hover:bg-emerald-500/15 sm:w-auto"
+            >
+              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              WhatsApp Us
+            </a>
+          ) : (
+            <a
+              href={`mailto:${SITE.email}`}
+              onClick={() =>
+                trackEvent("email_click", {
+                  link_location: source,
+                  service_interest: enquiryService,
+                })
+              }
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.02] px-8 py-3.5 text-sm font-medium text-paper transition hover:border-white/30 hover:bg-white/[0.06] sm:w-auto"
+            >
+              <Mail className="h-4 w-4 text-mute" aria-hidden="true" />
+              Email Us Directly
+            </a>
+          )}
         </motion.div>
 
         <p className="mt-6 font-mono text-xs text-mute2">
           Direct email:{" "}
           <a
             href={`mailto:${SITE.email}`}
+            onClick={() =>
+              trackEvent("email_click", {
+                link_location: `${source}_inline`,
+                service_interest: enquiryService,
+              })
+            }
             className="text-mute underline underline-offset-4 transition hover:text-paper"
           >
             {SITE.email}
