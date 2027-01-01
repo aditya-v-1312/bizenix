@@ -62,7 +62,7 @@ export default function OpenGraphImage() {
               letterSpacing: "0.12em",
             }}
           >
-            bizenix.in
+            bizenix.adityachandiramani.in
           </div>
         </div>
 

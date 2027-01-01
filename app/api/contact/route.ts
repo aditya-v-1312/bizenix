@@ -149,7 +149,7 @@ export async function POST(req: Request) {
         </div>
 
         <div style="padding:20px 40px;background:#101014;border-top:1px solid #27272A;font-size:12px;color:#71717A;">
-          <a href="${SITE.url}" style="color:#A78BFA;text-decoration:none;">bizenix.in</a> &middot; ${SITE.descriptor}
+          <a href="${SITE.url}" style="color:#A78BFA;text-decoration:none;">bizenix.adityachandiramani.in</a> &middot; ${SITE.descriptor}
         </div>
       </div>
       `,

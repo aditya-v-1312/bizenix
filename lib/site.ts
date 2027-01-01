@@ -1,6 +1,6 @@
 export const SITE = {
   name: "BIZENIX",
-  url: "https://bizenix.in",
+  url: "https://bizenix.adityachandiramani.in",
   tagline: "Intelligence for the Next Era of Business.",
   descriptor: "Websites. AI. Automation. Intelligent Systems.",
   philosophy:

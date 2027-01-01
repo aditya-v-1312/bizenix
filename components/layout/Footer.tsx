@@ -132,7 +132,7 @@ export default function Footer() {
         <div className="mt-16 flex flex-col items-start justify-between gap-4 border-t border-white/[0.08] pt-8 text-xs text-mute2 sm:flex-row sm:items-center">
           <p>© {year} {SITE.name}. All rights reserved.</p>
           <p>
-            bizenix.in · Built for intelligent business operations.
+            bizenix.adityachandiramani.in · Built for intelligent business operations.
           </p>
         </div>
       </div>
